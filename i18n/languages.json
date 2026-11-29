@@ -1,0 +1,24 @@
+[
+  {
+    "code": "ja",
+    "dateLocale": "ja-JP",
+    "dir": "ltr",
+    "hreflang": "ja",
+    "isSource": true,
+    "nativeName": "日本語",
+    "ogLocale": "ja_JP",
+    "prefix": "",
+    "status": "active"
+  },
+  {
+    "code": "en",
+    "dateLocale": "en-US",
+    "dir": "ltr",
+    "hreflang": "en",
+    "isSource": false,
+    "nativeName": "English",
+    "ogLocale": "en_US",
+    "prefix": "en",
+    "status": "active"
+  }
+]

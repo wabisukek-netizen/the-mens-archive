@@ -1,15 +1,19 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const source = path.join(root, 'source');
-const out = path.join(root, 'site');
 const args = process.argv.slice(2);
 const fixtureIndex = args.indexOf('--fixture');
 const fixture = fixtureIndex >= 0 ? args[fixtureIndex + 1] : null;
+const outIndex = args.indexOf('--out');
+const out = outIndex >= 0 ? path.resolve(root, args[outIndex + 1]) : path.join(root, 'site');
+const i18nDirIndex = args.indexOf('--i18n-dir');
+const i18nDir = i18nDirIndex >= 0 ? path.resolve(root, args[i18nDirIndex + 1]) : path.join(root, 'i18n');
 
 const SITE_URL = (process.env.SITE_URL || 'https://themensarchive.com').replace(/\/$/, '');
 
@@ -23,11 +27,163 @@ const slugify = (v='') => String(v).normalize('NFKD').toLowerCase().replace(/[^a
 const jsonScript = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')}</script>`;
 const abs = p => /^https?:\/\//i.test(p||'') ? p : p ? `${SUPABASE_URL}/storage/v1/object/public/archive-media/${encodeURIComponent(p).replace(/%2F/g,'/')}` : '';
 const iso = v => { const d = new Date(v || ''); return Number.isNaN(d.getTime()) ? '' : d.toISOString(); };
-const dateLabel = v => { const d = new Date(v || ''); return Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat('ja-JP',{dateStyle:'long',timeZone:'Asia/Tokyo'}).format(d); };
+const dateLabel = (v, locale='ja-JP') => { const d = new Date(v || ''); return Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'Asia/Tokyo'}).format(d); };
 const isPublished = a => a?.published === true || a?.status === 'published';
 const articleTitle = a => a?.title || a?.name || '無題';
 const articleBody = a => a?.body || a?.content || '';
 const desc = a => (a?.description || a?.excerpt || articleBody(a).replace(/[#*_>`\n]/g,' ').replace(/\s+/g,' ').trim()).slice(0,180);
+
+// ---------------------------------------------------------------------------
+// 多言語基盤（Phase 1）
+// 言語は i18n/languages.json のデータで管理する。日本語（正本）の文言は
+// JA_UI の既定値＝現行サイトの文字列そのものであり、翻訳が1件も公開されて
+// いない状態では生成物は現行と完全一致する。
+// 翻訳データは i18n/translations/<lang>/ に正本とは分離して置く。
+// ステータスが "published" の翻訳だけがページ生成・サイトマップ・hreflang・
+// 内部リンクの対象になる。それ以外は一切生成されない。
+// ---------------------------------------------------------------------------
+
+const JA_UI = {
+  skipToContent: '本文へ',
+  logoTagline: '服は、時代を語る。',
+  searchPlaceholder: 'キーワードで検索',
+  searchAriaLabel: '記事を検索',
+  breadcrumbLabel: 'パンくず',
+  home: {
+    title: 'THE MEN’S ARCHIVE | 服を読む。時代を知る。',
+    description: '王室からストリートまで。服飾史、音楽、文化、デザインを横断するメンズファッション・アーカイブ。',
+    heroTitle: null, // null の場合は設定データ（data.hero）を使う
+    heroText: null,
+    exploreHeading: '文化から探す。',
+    exploreIntro: '王室のドレスコードから、仕立て、音楽、ヴィンテージ、モード、ストリートまで。',
+    latestHeading: '新着記事。',
+    filterEmpty: '条件に合う記事はありません。',
+    visionHeading: '服を読む。<br>時代を知る。<br>スタイルを受け継ぐ。',
+    visionText1: '英国王室のクラシック、イタリアの仕立て、アメリカのアイビー・ワーク・サーフ、日本のモードとストリート。服は、それぞれの時代と場所の価値観を映します。',
+    visionText2: 'THE MEN’S ARCHIVEは、世界のメンズファッションを歴史・音楽・文化・技術と結びながら読み解く独立した編集アーカイブです。'
+  },
+  collection: {
+    archiveTitle: '全記事 | THE MEN’S ARCHIVE',
+    archiveHeading: '記事を探す。',
+    archiveDescription: 'THE MEN’S ARCHIVEの公開記事一覧。メンズファッションの歴史・文化・音楽・技術を横断して探せます。',
+    archiveIntro: '公開中の記事を新しい順に掲載しています。',
+    topicDescription: 'THE MEN’S ARCHIVEの「{topic}」関連記事一覧。',
+    topicIntro: '{topic}に関する公開記事をまとめています。',
+    eraDescription: 'THE MEN’S ARCHIVEの{era}関連記事一覧。',
+    eraIntro: '{era}のメンズファッションと文化に関する公開記事をまとめています。',
+    empty: '公開記事はまだありません。',
+    pageSuffix: ' | {page}ページ目',
+    paginationLabel: 'ページ送り'
+  },
+  article: {
+    referencesHeading: '参考文献・出典',
+    publishedLabel: '公開',
+    updatedLabel: '更新'
+  }
+};
+
+const warnings = [];
+async function readJsonIfExists(p) {
+  try { return JSON.parse(await fs.readFile(p, 'utf8')); } catch { return null; }
+}
+
+async function loadI18n() {
+  const languages = await readJsonIfExists(path.join(i18nDir, 'languages.json'));
+  const uiStrings = await readJsonIfExists(path.join(i18nDir, 'ui-strings.json')) || {};
+  const control = await readJsonIfExists(path.join(i18nDir, 'control.json')) || {};
+  return {
+    languages: Array.isArray(languages) ? languages : [],
+    uiStrings,
+    blocked: new Set(Array.isArray(control.blocked_articles) ? control.blocked_articles : [])
+  };
+}
+
+function makeView(langDef, uiStrings) {
+  const isSource = !!langDef.isSource;
+  const ui = isSource ? JA_UI : (uiStrings[langDef.code] || {});
+  return {
+    lang: langDef,
+    code: langDef.code,
+    hreflang: langDef.hreflang || langDef.code,
+    ogLocale: langDef.ogLocale || '',
+    prefix: langDef.prefix || '',
+    isSource,
+    dateLocale: langDef.dateLocale || 'ja-JP',
+    ui: {
+      skipToContent: ui.skipToContent ?? JA_UI.skipToContent,
+      logoTagline: ui.logoTagline ?? JA_UI.logoTagline,
+      searchPlaceholder: ui.searchPlaceholder ?? JA_UI.searchPlaceholder,
+      searchAriaLabel: ui.searchAriaLabel ?? JA_UI.searchAriaLabel,
+      breadcrumbLabel: ui.breadcrumbLabel ?? JA_UI.breadcrumbLabel,
+      home: { ...JA_UI.home, ...(ui.home || {}) },
+      collection: { ...JA_UI.collection, ...(ui.collection || {}) },
+      article: { ...JA_UI.article, ...(ui.article || {}) }
+    }
+  };
+}
+
+const prefixPath = (view, p) => view.prefix ? `/${view.prefix}${p}` : p;
+const absUrl = (view, p) => `${SITE_URL}${prefixPath(view, p)}`;
+
+// 原文ハッシュ（設計資料05/06）: 翻訳対象フィールドを正規化して SHA-256。
+// 翻訳側の source_hash と比較し、原文更新の検知（要更新の判定）に使う。
+function sourceHashOf(a) {
+  const norm = [a?.title || '', a?.subtitle || '', articleBody(a), a?.description || '', (a?.tags || []).join(','), a?.imageAlt || '', a?.references || ''].join('\n---\n');
+  return 'sha256:' + crypto.createHash('sha256').update(norm, 'utf8').digest('hex');
+}
+
+// 翻訳ストア（i18n/translations/<lang>/_index.json + <slug>.json）を読み、
+// 公開中（status === 'published' かつ published_version が存在）の版だけを返す。
+async function loadTranslationStore(langCode) {
+  const dir = path.join(i18nDir, 'translations', langCode);
+  const index = await readJsonIfExists(path.join(dir, '_index.json')) || {};
+  const published = new Map();
+  for (const [slug, entry] of Object.entries(index)) {
+    if (!entry || entry.status !== 'published' || !entry.published_version) continue;
+    const vf = await readJsonIfExists(path.join(dir, `${slug}.json`));
+    const version = (vf?.versions || []).find(v => v.version_no === entry.published_version);
+    if (!version) { warnings.push(`[i18n] ${langCode}/${slug}: status is published but version ${entry.published_version} was not found. Skipped.`); continue; }
+    published.set(slug, { entry, version });
+  }
+  return { index, published };
+}
+
+function localizeArticle(a, { entry, version }) {
+  return {
+    ...a,
+    title: version.title ?? a.title,
+    subtitle: version.subtitle ?? '',
+    description: version.meta_description ?? a.description,
+    body: version.body ?? '',
+    imageAlt: version.image_alt ?? '',
+    imageCaption: version.image_caption ?? '',
+    references: version.references ?? a.references,
+    publishedAt: a.publishedAt,
+    updatedAt: version.published_at || version.created_at || a.updatedAt,
+    _translation: { entry, version }
+  };
+}
+
+// hreflang ブロック。言語版が1つだけのときは空文字（現行出力と同一にするため）。
+function hreflangLinks(alts, sourceUrl) {
+  if (!alts || alts.length < 2) return '';
+  const lines = alts.map(a => `\n  <link rel="alternate" hreflang="${attr(a.hreflang)}" href="${attr(a.url)}">`).join('');
+  return lines + `\n  <link rel="alternate" hreflang="x-default" href="${attr(sourceUrl)}">`;
+}
+
+function ogLocaleTags(view, allViews) {
+  if (view.isSource) return ''; // 正本は現行どおり og:locale を出さない（現行出力との同一性を優先）
+  let s = `\n  <meta property="og:locale" content="${attr(view.ogLocale)}">`;
+  for (const v of allViews) if (v.code !== view.code && v.ogLocale) s += `\n  <meta property="og:locale:alternate" content="${attr(v.ogLocale)}">`;
+  return s;
+}
+
+function langSwitcher(alts, currentCode, langDefs) {
+  const others = (alts || []).filter(a => a.code !== currentCode);
+  if (!others.length) return '';
+  const byCode = new Map(langDefs.map(d => [d.code, d]));
+  return `<span class="lang-switch">${others.map(a => `<a href="${attr(a.url.replace(SITE_URL, ''))}">${esc(byCode.get(a.code)?.nativeName || a.code)}</a>`).join('')}</span>`;
+}
 
 function parseImgAttrs(spec='') {
   const attrs = {};
@@ -43,7 +199,7 @@ function renderImageToken(spec='') {
   return `<figure class="article-figure body-figure"><img src="${attr(src)}" alt="${attr(a.alt||'')}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
 }
 
-function renderInline(line, linkTargets) {
+function renderInline(line, linkTargets, view) {
   const parts = String(line).split(/(\[\[link\s+[^\]]+\]\])/g);
   return parts.map(part => {
     const m = part.match(/^\[\[link\s+(.+)\]\]$/);
@@ -52,7 +208,7 @@ function renderInline(line, linkTargets) {
     const slug = a.slug || '';
     const title = linkTargets ? linkTargets.get(slug) : undefined;
     if (!title) return esc(a.text || slug);
-    return `<a href="/articles/${slug}/">${esc(a.text || title)}</a>`;
+    return `<a href="${prefixPath(view, `/articles/${slug}/`)}">${esc(a.text || title)}</a>`;
   }).join('');
 }
 
@@ -67,11 +223,11 @@ function renderTimeline(rows) {
   return `<div class="timeline">${items}</div>`;
 }
 
-function renderTextBody(text='', linkTargets=new Map()) {
+function renderTextBody(text='', linkTargets=new Map(), view) {
   const lines = String(text).replace(/\r/g,'').split('\n');
   const out = [];
   let para = [];
-  const flush = () => { if (para.length) { out.push(`<p>${para.map(l => renderInline(l, linkTargets)).join('<br>')}</p>`); para=[]; } };
+  const flush = () => { if (para.length) { out.push(`<p>${para.map(l => renderInline(l, linkTargets, view)).join('<br>')}</p>`); para=[]; } };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (line.trim() === '[[timeline]]') {
@@ -112,16 +268,16 @@ function relatedArticles(a, published) {
   return scored.slice(0, 4).map(x => x.b);
 }
 
-function cardLite(a) {
-  const url = `/articles/${a.slug}/`;
+function cardLite(a, view) {
+  const url = prefixPath(view, `/articles/${a.slug}/`);
   const image = abs(a.image || a.imagePath || '');
-  return `<article class="story"><a class="stretched" href="${url}"><div class="story-image ${image?'':'placeholder'}">${image?`<img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" loading="lazy">`:'<span>THE MEN’S ARCHIVE</span>'}</div><div class="story-copy"><div class="eyebrow">${esc(a.topic||'')}${a.topic&&a.era?' / ':''}${esc(a.era||'')}</div><h3>${esc(articleTitle(a))}</h3>${a.subtitle?`<p class="story-sub">${esc(a.subtitle)}</p>`:''}<p>${esc(desc(a))}</p><div class="story-foot"><span>${esc(dateLabel(a.publishedAt||a.updatedAt))}</span><span>READ ↗</span></div></div></a></article>`;
+  return `<article class="story"><a class="stretched" href="${url}"><div class="story-image ${image?'':'placeholder'}">${image?`<img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" loading="lazy">`:'<span>THE MEN’S ARCHIVE</span>'}</div><div class="story-copy"><div class="eyebrow">${esc(a.topic||'')}${a.topic&&a.era?' / ':''}${esc(a.era||'')}</div><h3>${esc(articleTitle(a))}</h3>${a.subtitle?`<p class="story-sub">${esc(a.subtitle)}</p>`:''}<p>${esc(desc(a))}</p><div class="story-foot"><span>${esc(dateLabel(a.publishedAt||a.updatedAt, view.dateLocale))}</span><span>READ ↗</span></div></div></a></article>`;
 }
 
-function relatedSection(a, published) {
+function relatedSection(a, published, view) {
   const rel = relatedArticles(a, published);
   if (!rel.length) return '';
-  return `<section class="related-archives"><h2>RELATED ARCHIVES</h2><div class="story-grid related-grid">${rel.map(cardLite).join('')}</div></section>`;
+  return `<section class="related-archives"><h2>RELATED ARCHIVES</h2><div class="story-grid related-grid">${rel.map(x => cardLite(x, view)).join('')}</div></section>`;
 }
 
 async function readText(name) { return fs.readFile(path.join(source,name),'utf8'); }
@@ -139,50 +295,69 @@ async function fetchData() {
   return res.json();
 }
 
-function card(a) {
-  const url = `/articles/${a.slug}/`;
+function card(a, view) {
+  const url = prefixPath(view, `/articles/${a.slug}/`);
   const image = abs(a.image || a.imagePath || '');
   const search = [articleTitle(a),a.subtitle,a.description,articleBody(a),a.topic,a.era,(a.tags||[]).join(' ')].join(' ');
-  return `<article class="story" data-search="${attr(search)}" data-topic="${attr(a.topic||'')}" data-era="${attr(a.era||'')}"><a class="stretched" href="${url}"><div class="story-image ${image?'':'placeholder'}">${image?`<img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" loading="lazy">`:'<span>THE MEN’S ARCHIVE</span>'}</div><div class="story-copy"><div class="eyebrow">${esc(a.topic||'')}${a.topic&&a.era?' / ':''}${esc(a.era||'')}</div><h3>${esc(articleTitle(a))}</h3>${a.subtitle?`<p class="story-sub">${esc(a.subtitle)}</p>`:''}<p>${esc(desc(a))}</p><div class="story-foot"><span>${esc(dateLabel(a.publishedAt||a.updatedAt))}</span><span>READ ↗</span></div></div></a></article>`;
+  return `<article class="story" data-search="${attr(search)}" data-topic="${attr(a.topic||'')}" data-era="${attr(a.era||'')}"><a class="stretched" href="${url}"><div class="story-image ${image?'':'placeholder'}">${image?`<img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" loading="lazy">`:'<span>THE MEN’S ARCHIVE</span>'}</div><div class="story-copy"><div class="eyebrow">${esc(a.topic||'')}${a.topic&&a.era?' / ':''}${esc(a.era||'')}</div><h3>${esc(articleTitle(a))}</h3>${a.subtitle?`<p class="story-sub">${esc(a.subtitle)}</p>`:''}<p>${esc(desc(a))}</p><div class="story-foot"><span>${esc(dateLabel(a.publishedAt||a.updatedAt, view.dateLocale))}</span><span>READ ↗</span></div></div></a></article>`;
 }
 
-function collectionJsonLd({title,description,url,items}) {
+function collectionJsonLd({title,description,url,items,view}) {
   return jsonScript({
     '@context':'https://schema.org','@graph':[
-      {'@type':'CollectionPage','@id':url+'#page',url,name:title,description,inLanguage:'ja',isPartOf:{'@id':SITE_URL+'/#website'}},
-      {'@type':'ItemList',itemListElement:items.map((a,i)=>({'@type':'ListItem',position:i+1,url:`${SITE_URL}/articles/${a.slug}/`,name:articleTitle(a)}))}
+      {'@type':'CollectionPage','@id':url+'#page',url,name:title,description,inLanguage:view.hreflang,isPartOf:{'@id':SITE_URL+'/#website'}},
+      {'@type':'ItemList',itemListElement:items.map((a,i)=>({'@type':'ListItem',position:i+1,url:absUrl(view, `/articles/${a.slug}/`),name:articleTitle(a)}))}
     ]
   });
 }
 
-async function buildCollection({rel,title,heading,description,intro,eyebrow,items,breadcrumb}) {
-  const template = await readText('collection.template.html');
-  const pageCount = Math.max(1, Math.ceil(items.length/PAGE_SIZE));
-  for (let page=1; page<=pageCount; page++) {
-    const slice = items.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
-    const pageRel = page===1 ? rel : path.join(rel,'page',String(page));
-    const url = `${SITE_URL}/${pageRel.replace(/\\/g,'/').replace(/^\/+|\/+$/g,'')}/`;
-    const pageTitle = page===1 ? title : `${title} | ${page}ページ目`;
-    const pagination = pageCount>1 ? `<nav class="pagination" aria-label="ページ送り">${Array.from({length:pageCount},(_,i)=>{const n=i+1;const href=n===1?`/${rel}/`:`/${rel}/page/${n}/`;return n===page?`<strong>${n}</strong>`:`<a href="${href}">${n}</a>`;}).join('')}</nav>` : '';
-    const html = replaceAll(template,{
-      TITLE:esc(pageTitle),DESCRIPTION:attr(description),CANONICAL:attr(url),JSONLD:collectionJsonLd({title:pageTitle,description,url,items:slice}),
-      BREADCRUMB:breadcrumb,EYEBROW:esc(eyebrow),HEADING:esc(heading),INTRO:esc(intro),ARTICLE_CARDS:slice.map(card).join('')||'<p class="empty">公開記事はまだありません。</p>',PAGINATION:pagination
-    });
-    await write(path.join(pageRel,'index.html'),html);
-  }
-}
+const fmt = (tpl, vars) => String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
 async function main() {
   const raw = await fetchData();
   const data = raw?.data || raw || {};
-  const published = (Array.isArray(data.articles)?data.articles:[]).filter(isPublished);
+  const i18n = await loadI18n();
+  const allPublished = (Array.isArray(data.articles)?data.articles:[]).filter(isPublished);
   const seen = new Set();
-  for (const a of published) {
+  for (const a of allPublished) {
     if (!a.slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.slug)) throw new Error(`Published article has invalid slug: ${articleTitle(a)} -> ${a.slug||'(empty)'}`);
     if (seen.has(a.slug)) throw new Error(`Duplicate slug: ${a.slug}`);
     seen.add(a.slug);
   }
+  // 緊急公開停止（キルスイッチ）: control.json の blocked_articles にある記事は
+  // 全言語（正本を含む）で生成対象から外す。通常は空であり、その場合は無影響。
+  const published = allPublished.filter(a => !i18n.blocked.has(a.slug));
+  for (const slug of i18n.blocked) if (seen.has(slug)) warnings.push(`[i18n] KILL SWITCH: article "${slug}" is blocked in control.json and was excluded from ALL languages.`);
   published.sort((a,b)=>String(b.publishedAt||b.updatedAt||'').localeCompare(String(a.publishedAt||a.updatedAt||'')));
+  const sourceBySlug = new Map(published.map(a => [a.slug, a]));
+
+  // 言語コンテキストの構築。正本は常に対象。翻訳言語は「言語が active かつ
+  // 公開中の翻訳が1件以上ある」場合だけ生成対象になる。
+  const langDefs = i18n.languages.length ? i18n.languages : [{code:'ja',hreflang:'ja',ogLocale:'ja_JP',prefix:'',isSource:true,status:'active',dateLocale:'ja-JP',nativeName:'日本語'}];
+  const contexts = [];
+  for (const def of langDefs) {
+    const view = makeView(def, i18n.uiStrings);
+    if (def.isSource) {
+      contexts.push({ view, articles: published, bySlug: sourceBySlug, store: null });
+      continue;
+    }
+    if (def.status !== 'active') { warnings.push(`[i18n] language "${def.code}" is suspended in languages.json. No pages generated.`); continue; }
+    const store = await loadTranslationStore(def.code);
+    if (!store.published.size) continue;
+    const articles = [];
+    for (const [slug, pair] of store.published) {
+      const src = sourceBySlug.get(slug);
+      if (!src) { warnings.push(`[i18n] ${def.code}/${slug}: translation exists but the source article is not published. Skipped.`); continue; }
+      articles.push(localizeArticle(src, pair));
+      const cur = sourceHashOf(src);
+      if (pair.version.source_hash && pair.version.source_hash !== cur) warnings.push(`[i18n] ${def.code}/${slug}: source has changed since this translation was made (needs_update). The published translation is kept as-is.`);
+    }
+    articles.sort((a,b)=>String(b.publishedAt||b.updatedAt||'').localeCompare(String(a.publishedAt||a.updatedAt||'')));
+    contexts.push({ view, articles, bySlug: new Map(articles.map(a => [a.slug, a])), store });
+  }
+  const builtViews = contexts.map(c => c.view);
+  const sourceView = contexts.find(c => c.view.isSource)?.view || makeView(langDefs.find(d => d.isSource) || langDefs[0], i18n.uiStrings);
+  const alternatesFor = (pathOf) => contexts.map(c => ({ code: c.view.code, hreflang: c.view.hreflang, url: absUrl(c.view, pathOf(c.view)) }));
 
   await fs.rm(out,{recursive:true,force:true}); await fs.mkdir(out,{recursive:true});
   for (const name of ['style.css','public.js','admin.html','admin.js','config.js','store.js','document.js','favicon.svg']
@@ -191,74 +366,132 @@ async function main() {
   const topics = Array.isArray(data.topics)&&data.topics.length ? data.topics : [...new Set(published.map(a=>a.topic).filter(Boolean))];
   const eras = Array.isArray(data.eras)&&data.eras.length ? data.eras : [...new Set(published.map(a=>a.era).filter(Boolean))];
   const homeTemplate = await readText('index.template.html');
-  const homeTitle = 'THE MEN’S ARCHIVE | 服を読む。時代を知る。';
-  const homeDescription = '王室からストリートまで。服飾史、音楽、文化、デザインを横断するメンズファッション・アーカイブ。';
-  const homeGraph = {'@context':'https://schema.org','@graph':[
-    {'@type':'Organization','@id':SITE_URL+'/#organization',name:'THE MEN’S ARCHIVE',url:SITE_URL+'/'},
-    {'@type':'WebSite','@id':SITE_URL+'/#website',url:SITE_URL+'/',name:'THE MEN’S ARCHIVE',inLanguage:'ja',publisher:{'@id':SITE_URL+'/#organization'}},
-    {'@type':'CollectionPage','@id':SITE_URL+'/#webpage',url:SITE_URL+'/',name:homeTitle,description:homeDescription,isPartOf:{'@id':SITE_URL+'/#website'},inLanguage:'ja'},
-    {'@type':'ItemList',itemListElement:published.slice(0,12).map((a,i)=>({'@type':'ListItem',position:i+1,url:`${SITE_URL}/articles/${a.slug}/`,name:articleTitle(a)}))}
-  ]};
-  const topicCards = topics.map((t,i)=>{const n=published.filter(a=>a.topic===t).length;return `<button class="topic-card" data-topic-jump="${attr(t)}"><span class="topic-no">${String(i+1).padStart(2,'0')}</span><strong>${esc(t)}</strong><span>${n} ARTICLES</span></button>`;}).join('');
-  const nav = topics.slice(0,7).map(t=>`<a href="/topics/${slugify(t)}/">${esc(t)}<span>${published.filter(a=>a.topic===t).length} articles</span></a>`).join('');
-  const home = replaceAll(homeTemplate,{
-    HOME_TITLE:esc(homeTitle),HOME_DESCRIPTION:attr(homeDescription),HOME_CANONICAL:SITE_URL+'/',HOME_JSONLD:jsonScript(homeGraph),CATEGORY_NAV:nav,
-    HERO_TITLE:esc(data.hero?.title||'服を読む。時代を知る。').replace(/\n/g,'<br>'),HERO_TEXT:esc(data.hero?.text||'王室からストリートまで。メンズファッションを通じて、歴史・文化・音楽・デザインのつながりを読み解く。'),
-    TOPIC_CARDS:topicCards,ARTICLE_COUNT:published.length,TOPIC_OPTIONS:'<option value="">ALL TOPICS</option>'+topics.map(t=>`<option value="${attr(t)}">${esc(t)}</option>`).join(''),ERA_OPTIONS:'<option value="">ALL ERAS</option>'+eras.map(e=>`<option value="${attr(e)}">${esc(e)}</option>`).join(''),ARTICLE_CARDS:published.slice(0,12).map(card).join('')||'<p class="empty">公開記事はまだありません。</p>'
-  });
-  await write('index.html',home);
-
   const articleTemplate = await readText('article.template.html');
-  const linkTargets = new Map(published.map(x => [x.slug, articleTitle(x)]));
-  for (const a of published) {
-    const canonical = `${SITE_URL}/articles/${a.slug}/`;
-    const image = abs(a.image||a.imagePath||'');
-    const publishedAt = iso(a.publishedAt||a.createdAt||a.updatedAt) || new Date().toISOString();
-    const updatedAt = iso(a.updatedAt||a.publishedAt||a.createdAt) || publishedAt;
-    const titleFull = `${articleTitle(a)} | THE MEN’S ARCHIVE`;
-    const description = desc(a);
-    const author = a.author ? {'@type':'Person',name:a.author,...(a.authorUrl?{url:a.authorUrl}:{})} : {'@type':'Organization','@id':SITE_URL+'/#organization',name:'THE MEN’S ARCHIVE'};
-    const blog = {'@type':'BlogPosting','@id':canonical+'#article',headline:articleTitle(a),description,url:canonical,mainEntityOfPage:{'@id':canonical+'#webpage'},datePublished:publishedAt,dateModified:updatedAt,author,publisher:{'@id':SITE_URL+'/#organization'},inLanguage:'ja',articleSection:a.topic||undefined,keywords:Array.isArray(a.tags)?a.tags.join(', '):undefined,image:image?[image]:undefined};
-    const crumbs = {'@type':'BreadcrumbList',itemListElement:[
-      {'@type':'ListItem',position:1,name:'HOME',item:SITE_URL+'/'},
-      {'@type':'ListItem',position:2,name:'ARCHIVE',item:SITE_URL+'/archive/'},
-      ...(a.topic?[{'@type':'ListItem',position:3,name:a.topic,item:`${SITE_URL}/topics/${slugify(a.topic)}/`}]:[]),
-      {'@type':'ListItem',position:a.topic?4:3,name:articleTitle(a),item:canonical}
-    ]};
-    const graph={'@context':'https://schema.org','@graph':[
+  const collectionTemplate = await readText('collection.template.html');
+  const sitemapUrls = new Map(); // langCode -> [{loc,lastmod}]
+
+  // ---- ホーム ----
+  for (const ctx of contexts) {
+    const view = ctx.view;
+    const list = ctx.articles;
+    const homeTitle = view.ui.home.title;
+    const homeDescription = view.ui.home.description;
+    const homeUrl = absUrl(view, '/');
+    const alts = alternatesFor(() => '/');
+    const homeGraph = {'@context':'https://schema.org','@graph':[
       {'@type':'Organization','@id':SITE_URL+'/#organization',name:'THE MEN’S ARCHIVE',url:SITE_URL+'/'},
-      {'@type':'WebSite','@id':SITE_URL+'/#website',url:SITE_URL+'/',name:'THE MEN’S ARCHIVE',inLanguage:'ja',publisher:{'@id':SITE_URL+'/#organization'}},
-      {'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:titleFull,description,isPartOf:{'@id':SITE_URL+'/#website'},breadcrumb:{'@id':canonical+'#breadcrumb'},inLanguage:'ja',datePublished:publishedAt,dateModified:updatedAt,mainEntity:{'@id':canonical+'#article'}},
-      {...blog}, {...crumbs,'@id':canonical+'#breadcrumb'}
+      {'@type':'WebSite','@id':SITE_URL+'/#website',url:SITE_URL+'/',name:'THE MEN’S ARCHIVE',inLanguage:view.hreflang,publisher:{'@id':SITE_URL+'/#organization'}},
+      {'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:homeTitle,description:homeDescription,isPartOf:{'@id':SITE_URL+'/#website'},inLanguage:view.hreflang},
+      {'@type':'ItemList',itemListElement:list.slice(0,12).map((a,i)=>({'@type':'ListItem',position:i+1,url:absUrl(view, `/articles/${a.slug}/`),name:articleTitle(a)}))}
     ]};
-    const html=replaceAll(articleTemplate,{
-      TITLE:esc(titleFull),DESCRIPTION:attr(description),CANONICAL:attr(canonical),OG_TITLE:attr(articleTitle(a)),OG_IMAGE:image?`<meta property="og:image" content="${attr(image)}"><meta property="og:image:alt" content="${attr(a.imageAlt||articleTitle(a))}">`:'',PUBLISHED_AT:attr(publishedAt),UPDATED_AT:attr(updatedAt),TWITTER_CARD:image?'summary_large_image':'summary',TWITTER_IMAGE:image?`<meta name="twitter:image" content="${attr(image)}">`:'',JSONLD:jsonScript(graph),TITLE_SHORT:esc(articleTitle(a)),BREAD_TOPIC:a.topic?`<span>›</span><a href="/topics/${slugify(a.topic)}/">${esc(a.topic)}</a>`:'',ARTICLE_META:esc([a.topic,a.era,a.region].filter(Boolean).join(' / ')),SUBTITLE:a.subtitle?`<p class="article-subtitle">${esc(a.subtitle)}</p>`:'',HERO_IMAGE:image?`<figure class="article-figure"><img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" fetchpriority="high">${a.imageAlt?`<figcaption>${esc(a.imageAlt)}</figcaption>`:''}</figure>`:'',ARTICLE_BODY:renderTextBody(articleBody(a),linkTargets),REFERENCES:a.references?`<section class="article-references"><h2>参考文献・出典</h2><pre>${esc(a.references)}</pre></section>`:'',RELATED_ARCHIVES:relatedSection(a,published),PUBLISHED_LABEL:esc(dateLabel(publishedAt)),UPDATED_LABEL:esc(dateLabel(updatedAt))
+    const topicCards = topics.map((t,i)=>{const n=list.filter(a=>a.topic===t).length;return `<button class="topic-card" data-topic-jump="${attr(t)}"><span class="topic-no">${String(i+1).padStart(2,'0')}</span><strong>${esc(t)}</strong><span>${n} ARTICLES</span></button>`;}).join('');
+    const nav = topics.slice(0,7).map(t=>`<a href="${prefixPath(view, `/topics/${slugify(t)}/`)}">${esc(t)}<span>${list.filter(a=>a.topic===t).length} articles</span></a>`).join('');
+    const home = replaceAll(homeTemplate,{
+      HTML_LANG:attr(view.hreflang),DIR_ATTR:view.lang.dir==='rtl'?' dir="rtl"':'',HREFLANG_LINKS:hreflangLinks(alts, absUrl(sourceView, '/')),OG_LOCALE:ogLocaleTags(view, builtViews),
+      SKIP_LABEL:esc(view.ui.skipToContent),LOGO_TAGLINE:esc(view.ui.logoTagline),HOME_PATH:prefixPath(view, '/'),ARCHIVE_PATH:prefixPath(view, '/archive/'),LANG_SWITCHER:langSwitcher(alts, view.code, langDefs),
+      SEARCH_PLACEHOLDER:attr(view.ui.searchPlaceholder),SEARCH_ARIA:attr(view.ui.searchAriaLabel),
+      EXPLORE_HEADING:esc(view.ui.home.exploreHeading),EXPLORE_INTRO:esc(view.ui.home.exploreIntro),LATEST_HEADING:esc(view.ui.home.latestHeading),FILTER_EMPTY:esc(view.ui.home.filterEmpty),
+      VISION_HEADING:view.ui.home.visionHeading,VISION_TEXT_1:esc(view.ui.home.visionText1),VISION_TEXT_2:esc(view.ui.home.visionText2),
+      HOME_TITLE:esc(homeTitle),HOME_DESCRIPTION:attr(homeDescription),HOME_CANONICAL:homeUrl,HOME_JSONLD:jsonScript(homeGraph),CATEGORY_NAV:nav,
+      HERO_TITLE:esc(view.ui.home.heroTitle ?? data.hero?.title ?? '服を読む。時代を知る。').replace(/\n/g,'<br>'),HERO_TEXT:esc(view.ui.home.heroText ?? data.hero?.text ?? '王室からストリートまで。メンズファッションを通じて、歴史・文化・音楽・デザインのつながりを読み解く。'),
+      TOPIC_CARDS:topicCards,ARTICLE_COUNT:list.length,TOPIC_OPTIONS:'<option value="">ALL TOPICS</option>'+topics.map(t=>`<option value="${attr(t)}">${esc(t)}</option>`).join(''),ERA_OPTIONS:'<option value="">ALL ERAS</option>'+eras.map(e=>`<option value="${attr(e)}">${esc(e)}</option>`).join(''),ARTICLE_CARDS:list.slice(0,12).map(a => card(a, view)).join('')||`<p class="empty">${esc(view.ui.collection.empty)}</p>`
     });
-    await write(path.join('articles',a.slug,'index.html'),html);
+    await write(view.prefix ? path.join(view.prefix, 'index.html') : 'index.html', home);
   }
 
-  await buildCollection({rel:'archive',title:'全記事 | THE MEN’S ARCHIVE',heading:'記事を探す。',description:'THE MEN’S ARCHIVEの公開記事一覧。メンズファッションの歴史・文化・音楽・技術を横断して探せます。',intro:'公開中の記事を新しい順に掲載しています。',eyebrow:'ALL STORIES',items:published,breadcrumb:'<span aria-current="page">ARCHIVE</span>'});
-  for (const t of topics) {
-    const items=published.filter(a=>a.topic===t); const rel=`topics/${slugify(t)}`;
-    await buildCollection({rel,title:`${t} | THE MEN’S ARCHIVE`,heading:t,description:`THE MEN’S ARCHIVEの「${t}」関連記事一覧。`,intro:`${t}に関する公開記事をまとめています。`,eyebrow:'TOPIC',items,breadcrumb:`<a href="/archive/">ARCHIVE</a><span>›</span><span aria-current="page">${esc(t)}</span>`});
-  }
-  for (const e of eras) {
-    const items=published.filter(a=>a.era===e); const rel=`eras/${slugify(e)}`;
-    await buildCollection({rel,title:`${e} | THE MEN’S ARCHIVE`,heading:e,description:`THE MEN’S ARCHIVEの${e}関連記事一覧。`,intro:`${e}のメンズファッションと文化に関する公開記事をまとめています。`,eyebrow:'ERA',items,breadcrumb:`<a href="/archive/">ARCHIVE</a><span>›</span><span aria-current="page">${esc(e)}</span>`});
+  // ---- 記事 ----
+  for (const ctx of contexts) {
+    const view = ctx.view;
+    const list = ctx.articles;
+    const linkTargets = new Map(list.map(x => [x.slug, articleTitle(x)]));
+    for (const a of list) {
+      const canonical = absUrl(view, `/articles/${a.slug}/`);
+      const image = abs(a.image||a.imagePath||'');
+      const publishedAt = iso(a.publishedAt||a.createdAt||a.updatedAt) || new Date().toISOString();
+      const updatedAt = iso(a.updatedAt||a.publishedAt||a.createdAt) || publishedAt;
+      const titleFull = `${articleTitle(a)} | THE MEN’S ARCHIVE`;
+      const description = desc(a);
+      const author = a.author ? {'@type':'Person',name:a.author,...(a.authorUrl?{url:a.authorUrl}:{})} : {'@type':'Organization','@id':SITE_URL+'/#organization',name:'THE MEN’S ARCHIVE'};
+      const blog = {'@type':'BlogPosting','@id':canonical+'#article',headline:articleTitle(a),description,url:canonical,mainEntityOfPage:{'@id':canonical+'#webpage'},datePublished:publishedAt,dateModified:updatedAt,author,publisher:{'@id':SITE_URL+'/#organization'},inLanguage:view.hreflang,articleSection:a.topic||undefined,keywords:Array.isArray(a.tags)?a.tags.join(', '):undefined,image:image?[image]:undefined};
+      const crumbs = {'@type':'BreadcrumbList',itemListElement:[
+        {'@type':'ListItem',position:1,name:'HOME',item:absUrl(view, '/')},
+        {'@type':'ListItem',position:2,name:'ARCHIVE',item:absUrl(view, '/archive/')},
+        ...(a.topic?[{'@type':'ListItem',position:3,name:a.topic,item:absUrl(view, `/topics/${slugify(a.topic)}/`)}]:[]),
+        {'@type':'ListItem',position:a.topic?4:3,name:articleTitle(a),item:canonical}
+      ]};
+      const graph={'@context':'https://schema.org','@graph':[
+        {'@type':'Organization','@id':SITE_URL+'/#organization',name:'THE MEN’S ARCHIVE',url:SITE_URL+'/'},
+        {'@type':'WebSite','@id':SITE_URL+'/#website',url:SITE_URL+'/',name:'THE MEN’S ARCHIVE',inLanguage:view.hreflang,publisher:{'@id':SITE_URL+'/#organization'}},
+        {'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:titleFull,description,isPartOf:{'@id':SITE_URL+'/#website'},breadcrumb:{'@id':canonical+'#breadcrumb'},inLanguage:view.hreflang,datePublished:publishedAt,dateModified:updatedAt,mainEntity:{'@id':canonical+'#article'}},
+        {...blog}, {...crumbs,'@id':canonical+'#breadcrumb'}
+      ]};
+      const alts = contexts.filter(c => c.bySlug.has(a.slug)).map(c => ({ code: c.view.code, hreflang: c.view.hreflang, url: absUrl(c.view, `/articles/${a.slug}/`) }));
+      const caption = a.imageCaption || a.imageAlt;
+      const html=replaceAll(articleTemplate,{
+        HTML_LANG:attr(view.hreflang),DIR_ATTR:view.lang.dir==='rtl'?' dir="rtl"':'',HREFLANG_LINKS:hreflangLinks(alts, absUrl(sourceView, `/articles/${a.slug}/`)),OG_LOCALE:ogLocaleTags(view, builtViews),
+        SKIP_LABEL:esc(view.ui.skipToContent),LOGO_TAGLINE:esc(view.ui.logoTagline),HOME_PATH:prefixPath(view, '/'),ARCHIVE_PATH:prefixPath(view, '/archive/'),LANG_SWITCHER:langSwitcher(alts, view.code, langDefs),BREADCRUMB_LABEL:attr(view.ui.breadcrumbLabel),
+        TITLE:esc(titleFull),DESCRIPTION:attr(description),CANONICAL:attr(canonical),OG_TITLE:attr(articleTitle(a)),OG_IMAGE:image?`<meta property="og:image" content="${attr(image)}"><meta property="og:image:alt" content="${attr(a.imageAlt||articleTitle(a))}">`:'',PUBLISHED_AT:attr(publishedAt),UPDATED_AT:attr(updatedAt),TWITTER_CARD:image?'summary_large_image':'summary',TWITTER_IMAGE:image?`<meta name="twitter:image" content="${attr(image)}">`:'',JSONLD:jsonScript(graph),TITLE_SHORT:esc(articleTitle(a)),BREAD_TOPIC:a.topic?`<span>›</span><a href="${prefixPath(view, `/topics/${slugify(a.topic)}/`)}">${esc(a.topic)}</a>`:'',ARTICLE_META:esc([a.topic,a.era,a.region].filter(Boolean).join(' / ')),SUBTITLE:a.subtitle?`<p class="article-subtitle">${esc(a.subtitle)}</p>`:'',HERO_IMAGE:image?`<figure class="article-figure"><img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" fetchpriority="high">${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`:'',ARTICLE_BODY:renderTextBody(articleBody(a),linkTargets,view),REFERENCES:a.references?`<section class="article-references"><h2>${esc(view.ui.article.referencesHeading)}</h2><pre>${esc(a.references)}</pre></section>`:'',RELATED_ARCHIVES:relatedSection(a,list,view),PUBLISHED_CAPTION:esc(view.ui.article.publishedLabel),UPDATED_CAPTION:esc(view.ui.article.updatedLabel),PUBLISHED_LABEL:esc(dateLabel(publishedAt, view.dateLocale)),UPDATED_LABEL:esc(dateLabel(updatedAt, view.dateLocale))
+      });
+      await write(path.join(...(view.prefix ? [view.prefix] : []), 'articles', a.slug, 'index.html'), html);
+    }
   }
 
-  const urls=[
-    {loc:SITE_URL+'/',lastmod:''},{loc:SITE_URL+'/archive/',lastmod:''},
-    ...topics.map(t=>({loc:`${SITE_URL}/topics/${slugify(t)}/`,lastmod:''})),
-    ...eras.map(e=>({loc:`${SITE_URL}/eras/${slugify(e)}/`,lastmod:''})),
-    ...published.map(a=>({loc:`${SITE_URL}/articles/${a.slug}/`,lastmod:iso(a.updatedAt||a.publishedAt)}))
+  // ---- コレクション（アーカイブ／トピック／年代） ----
+  const collectionDefs = [
+    { rel: 'archive', per: (view, list) => ({ title: view.ui.collection.archiveTitle, heading: view.ui.collection.archiveHeading, description: view.ui.collection.archiveDescription, intro: view.ui.collection.archiveIntro, eyebrow: 'ALL STORIES', items: list, breadcrumb: '<span aria-current="page">ARCHIVE</span>' }) },
+    ...topics.map(t => ({ rel: `topics/${slugify(t)}`, per: (view, list) => ({ title: `${t} | THE MEN’S ARCHIVE`, heading: t, description: fmt(view.ui.collection.topicDescription, { topic: t }), intro: fmt(view.ui.collection.topicIntro, { topic: t }), eyebrow: 'TOPIC', items: list.filter(a => a.topic === t), breadcrumb: `<a href="${prefixPath(view, '/archive/')}">ARCHIVE</a><span>›</span><span aria-current="page">${esc(t)}</span>` }) })),
+    ...eras.map(e => ({ rel: `eras/${slugify(e)}`, per: (view, list) => ({ title: `${e} | THE MEN’S ARCHIVE`, heading: e, description: fmt(view.ui.collection.eraDescription, { era: e }), intro: fmt(view.ui.collection.eraIntro, { era: e }), eyebrow: 'ERA', items: list.filter(a => a.era === e), breadcrumb: `<a href="${prefixPath(view, '/archive/')}">ARCHIVE</a><span>›</span><span aria-current="page">${esc(e)}</span>` }) }))
   ];
-  const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${esc(u.loc)}</loc>${u.lastmod?`<lastmod>${esc(u.lastmod)}</lastmod>`:''}</url>`).join('\n')}\n</urlset>\n`;
-  await write('sitemap.xml',sitemap);
+  for (const def of collectionDefs) {
+    const perLang = contexts.map(ctx => ({ ctx, ...def.per(ctx.view, ctx.articles) }));
+    const pageCounts = new Map(perLang.map(p => [p.ctx.view.code, Math.max(1, Math.ceil(p.items.length / PAGE_SIZE))]));
+    for (const p of perLang) {
+      const view = p.ctx.view;
+      const pageCount = pageCounts.get(view.code);
+      for (let page = 1; page <= pageCount; page++) {
+        const slice = p.items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+        const relPath = page === 1 ? def.rel : `${def.rel}/page/${page}`;
+        const url = absUrl(view, `/${relPath}/`);
+        const pageTitle = page === 1 ? p.title : p.title + fmt(view.ui.collection.pageSuffix, { page });
+        const pagination = pageCount > 1 ? `<nav class="pagination" aria-label="${attr(view.ui.collection.paginationLabel)}">${Array.from({length: pageCount}, (_, i) => { const n = i + 1; const href = n === 1 ? prefixPath(view, `/${def.rel}/`) : prefixPath(view, `/${def.rel}/page/${n}/`); return n === page ? `<strong>${n}</strong>` : `<a href="${href}">${n}</a>`; }).join('')}</nav>` : '';
+        const alts = perLang.filter(q => pageCounts.get(q.ctx.view.code) >= page).map(q => ({ code: q.ctx.view.code, hreflang: q.ctx.view.hreflang, url: absUrl(q.ctx.view, `/${relPath}/`) }));
+        const html = replaceAll(collectionTemplate, {
+          HTML_LANG: attr(view.hreflang), DIR_ATTR: view.lang.dir === 'rtl' ? ' dir="rtl"' : '', HREFLANG_LINKS: hreflangLinks(alts, absUrl(sourceView, `/${relPath}/`)), OG_LOCALE: ogLocaleTags(view, builtViews),
+          SKIP_LABEL: esc(view.ui.skipToContent), LOGO_TAGLINE: esc(view.ui.logoTagline), HOME_PATH: prefixPath(view, '/'), ARCHIVE_PATH: prefixPath(view, '/archive/'), LANG_SWITCHER: langSwitcher(alts, view.code, langDefs), BREADCRUMB_LABEL: attr(view.ui.breadcrumbLabel),
+          TITLE: esc(pageTitle), DESCRIPTION: attr(p.description), CANONICAL: attr(url), JSONLD: collectionJsonLd({ title: pageTitle, description: p.description, url, items: slice, view }),
+          BREADCRUMB: p.breadcrumb, EYEBROW: esc(p.eyebrow), HEADING: esc(p.heading), INTRO: esc(p.intro), ARTICLE_CARDS: slice.map(a => card(a, view)).join('') || `<p class="empty">${esc(view.ui.collection.empty)}</p>`, PAGINATION: pagination
+        });
+        await write(path.join(...(view.prefix ? [view.prefix] : []), ...relPath.split('/'), 'index.html'), html);
+      }
+    }
+  }
+
+  // ---- サイトマップ ----
+  for (const ctx of contexts) {
+    const view = ctx.view;
+    const list = ctx.articles;
+    const urls = [
+      { loc: absUrl(view, '/'), lastmod: '' }, { loc: absUrl(view, '/archive/'), lastmod: '' },
+      ...topics.map(t => ({ loc: absUrl(view, `/topics/${slugify(t)}/`), lastmod: '' })),
+      ...eras.map(e => ({ loc: absUrl(view, `/eras/${slugify(e)}/`), lastmod: '' })),
+      ...list.map(a => ({ loc: absUrl(view, `/articles/${a.slug}/`), lastmod: iso(a.updatedAt || a.publishedAt) }))
+    ];
+    sitemapUrls.set(view.code, urls);
+  }
+  const urlsetXml = urls => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.lastmod)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+  if (contexts.length === 1) {
+    // 翻訳が公開されていない間は現行の単一サイトマップと完全同一にする。
+    await write('sitemap.xml', urlsetXml(sitemapUrls.get(sourceView.code)));
+  } else {
+    for (const ctx of contexts) await write(path.join('sitemaps', `${ctx.view.code}.xml`), urlsetXml(sitemapUrls.get(ctx.view.code)));
+    const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${contexts.map(c => `  <sitemap><loc>${SITE_URL}/sitemaps/${c.view.code}.xml</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`;
+    await write('sitemap.xml', indexXml);
+  }
 
   const robots=`User-agent: *\nAllow: /\nDisallow: /admin.html\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /admin.html\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   await write('robots.txt',robots);
 
+  const homeDescription = sourceView.ui.home.description;
   const rss=`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>THE MEN’S ARCHIVE</title><link>${SITE_URL}/</link><description>${esc(homeDescription)}</description><language>ja</language>${published.slice(0,50).map(a=>`<item><title>${esc(articleTitle(a))}</title><link>${SITE_URL}/articles/${a.slug}/</link><guid>${SITE_URL}/articles/${a.slug}/</guid><pubDate>${new Date(a.publishedAt||a.updatedAt).toUTCString()}</pubDate><description>${esc(desc(a))}</description></item>`).join('')}</channel></rss>`;
   await write('rss.xml',rss);
   const feed={version:'https://jsonfeed.org/version/1.1',title:'THE MEN’S ARCHIVE',home_page_url:SITE_URL+'/',feed_url:SITE_URL+'/feed.json',language:'ja',items:published.slice(0,100).map(a=>({id:`${SITE_URL}/articles/${a.slug}/`,url:`${SITE_URL}/articles/${a.slug}/`,title:articleTitle(a),summary:desc(a),date_published:iso(a.publishedAt||a.updatedAt),date_modified:iso(a.updatedAt||a.publishedAt),tags:Array.isArray(a.tags)?a.tags:[]}))};
@@ -268,6 +501,8 @@ async function main() {
   await write('404.html','<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | THE MEN’S ARCHIVE</title><style>body{font-family:system-ui;padding:10vw;background:#f4f2ec;color:#151515}a{color:inherit}</style><h1>404</h1><p>ページが見つかりません。</p><p><a href="/">THE MEN’S ARCHIVEへ戻る</a></p>');
   await write('_headers',`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n\n/admin.html\n  X-Robots-Tag: noindex, nofollow, noarchive\n`);
   console.log(`Built ${published.length} published articles into ${out}`);
+  for (const ctx of contexts) if (!ctx.view.isSource) console.log(`  [i18n] ${ctx.view.code}: ${ctx.articles.length} published translations generated under /${ctx.view.prefix}/`);
+  for (const w of warnings) console.warn(w);
 }
 
 main().catch(err=>{console.error(err);process.exit(1);});
