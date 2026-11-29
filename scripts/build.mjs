@@ -418,7 +418,9 @@ async function main() {
       HERO_TITLE:esc(view.ui.home.heroTitle ?? data.hero?.title ?? '服を読む。時代を知る。').replace(/\n/g,'<br>'),HERO_TEXT:esc(view.ui.home.heroText ?? data.hero?.text ?? '王室からストリートまで。メンズファッションを通じて、歴史・文化・音楽・デザインのつながりを読み解く。'),
       TOPIC_CARDS:topicCards,ARTICLE_COUNT:list.length,TOPIC_OPTIONS:'<option value="">ALL TOPICS</option>'+topics.map(t=>`<option value="${attr(t)}">${esc(t)}</option>`).join(''),ERA_OPTIONS:'<option value="">ALL ERAS</option>'+eras.map(e=>`<option value="${attr(e)}">${esc(e)}</option>`).join(''),ARTICLE_CARDS:list.slice(0,12).map(a => card(a, view)).join('')||`<p class="empty">${esc(view.ui.collection.empty)}</p>`
     });
-    await write(view.prefix ? path.join(view.prefix, 'index.html') : 'index.html', home);
+    // Naver Search Advisor ownership verification: meta tag method, root homepage only.
+    const homeOut = view.prefix ? home : home.replace('<head>', '<head>\n  <meta name="naver-site-verification" content="75188fd44592deed3b8ef771b2e009d7c0697799" />');
+    await write(view.prefix ? path.join(view.prefix, 'index.html') : 'index.html', homeOut);
   }
 
   // ---- 記事 ----
