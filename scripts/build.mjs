@@ -382,7 +382,7 @@ async function main() {
   const alternatesFor = (pathOf) => contexts.map(c => ({ code: c.view.code, hreflang: c.view.hreflang, url: absUrl(c.view, pathOf(c.view)) }));
 
   await fs.rm(out,{recursive:true,force:true}); await fs.mkdir(out,{recursive:true});
-  for (const name of ['style.css','public.js','admin.html','admin.js','config.js','store.js','document.js','favicon.svg','naver0e0364c32c0cfaff92c88e476ce15ab3.html']
+  for (const name of ['style.css','public.js','admin.html','admin.js','config.js','store.js','document.js','favicon.svg','naver0e0364c32c0cfaff92c88e476ce15ab3.html','92bdcefb8be1ca4ce8242582ec6bbfaa.txt']
 ) await fs.copyFile(path.join(source,name),path.join(out,name));
 
   const topics = Array.isArray(data.topics)&&data.topics.length ? data.topics : [...new Set(published.map(a=>a.topic).filter(Boolean))];
