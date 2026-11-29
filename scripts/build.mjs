@@ -178,11 +178,29 @@ function ogLocaleTags(view, allViews) {
   return s;
 }
 
+// 言語切替（ドロップダウン形式）。表示名は languages.json の nativeName（自国語表記）を
+// データとして持つため、言語の追加はデータ側だけで完結する。alts は「そのページが
+// 実在する言語」だけを含む（呼び出し側で生成済み）ため、未公開ページへは誘導しない。
+// 開閉は <details>/<summary> の標準挙動で JavaScript なしでも動作し、下の小さな
+// スクリプトは「外側クリックで閉じる」「Escで閉じてフォーカスを戻す」
+// 「aria-expanded の同期」「パネルが画面左端からはみ出す場合の反転」だけを補う。
+const LANG_GLOBE_SVG = '<svg class="lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>';
+const LANG_CHEVRON_SVG = '<svg class="lang-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>';
+const LANG_MENU_SCRIPT = '<script>(function(){var m=document.querySelector(".lang-menu");if(!m)return;var s=m.querySelector("summary");var l=m.querySelector(".lang-list");function sync(){s.setAttribute("aria-expanded",m.open?"true":"false");}function place(){l.classList.remove("lang-flip");var r=l.getBoundingClientRect();if(r.left<0){l.classList.add("lang-flip");if(l.getBoundingClientRect().right>window.innerWidth)l.classList.remove("lang-flip");}}sync();m.addEventListener("toggle",function(){sync();if(m.open)place();});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))m.open=false;});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){m.open=false;s.focus();}});})();</script>';
+
 function langSwitcher(alts, currentCode, langDefs) {
-  const others = (alts || []).filter(a => a.code !== currentCode);
-  if (!others.length) return '';
+  if (!alts || alts.length < 2) return '';
   const byCode = new Map(langDefs.map(d => [d.code, d]));
-  return `<span class="lang-switch">${others.map(a => `<a href="${attr(a.url.replace(SITE_URL, ''))}">${esc(byCode.get(a.code)?.nativeName || a.code)}</a>`).join('')}</span>`;
+  const nameOf = code => byCode.get(code)?.nativeName || code;
+  const langAttrOf = a => byCode.get(a.code)?.hreflang || a.hreflang || a.code;
+  const items = alts.map(a => {
+    const name = esc(nameOf(a.code));
+    if (a.code === currentCode) {
+      return `<li class="lang-item is-current"><span class="lang-entry" aria-current="true"><span class="lang-check" aria-hidden="true">\u2713</span><span lang="${attr(langAttrOf(a))}">${name}</span></span></li>`;
+    }
+    return `<li class="lang-item"><a class="lang-entry" href="${attr(a.url.replace(SITE_URL, ''))}" hreflang="${attr(langAttrOf(a))}" lang="${attr(langAttrOf(a))}"><span class="lang-check" aria-hidden="true"></span><span lang="${attr(langAttrOf(a))}">${name}</span></a></li>`;
+  }).join('');
+  return `<details class="lang-menu"><summary class="lang-toggle" aria-expanded="false" aria-label="Language">${LANG_GLOBE_SVG}<span class="lang-current-name">${esc(nameOf(currentCode))}</span>${LANG_CHEVRON_SVG}</summary><ul class="lang-list">${items}</ul></details>${LANG_MENU_SCRIPT}`;
 }
 
 function parseImgAttrs(spec='') {
