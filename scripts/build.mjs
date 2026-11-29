@@ -514,7 +514,7 @@ async function main() {
     await write('sitemap.xml', indexXml);
   }
 
-  const robots=`User-agent: *\nAllow: /\nDisallow: /admin.html\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /admin.html\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  const robots=`User-agent: *\nAllow: /\nDisallow: /admin.html\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /admin.html\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /admin.html\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   await write('robots.txt',robots);
 
   const homeDescription = sourceView.ui.home.description;
