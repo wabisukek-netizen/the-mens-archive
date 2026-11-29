@@ -1,0 +1,67 @@
+{
+  "harris-tweed-100-years-history": {
+    "article_id": "c61786f8-e2a3-415c-bfb7-e1a9a6c3068a",
+    "slug": "harris-tweed-100-years-history",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Phase 2 pilot deep QC 2026-11-29; 16 decision items applied 2026-11-29; owner-approved release 2026-11-29 (see phase2-pilot-release-2026-11-29.md)",
+    "quality_checked_at": "2026-11-29T01:32:55.323Z",
+    "published_at": "2026-11-29T01:32:55.323Z",
+    "source_hash": "sha256:fa40bd770b59536c6285638e94700e9e6016ce5f5c93a7a4efddc1b866b52b30",
+    "current_source_hash": "sha256:fa40bd770b59536c6285638e94700e9e6016ce5f5c93a7a4efddc1b866b52b30",
+    "updated_at": "2026-11-29T01:32:55.323Z"
+  },
+  "harrington-jacket-british-style-history": {
+    "article_id": "6bf86e04-95df-4017-adae-1ae3bb7bed5b",
+    "slug": "harrington-jacket-british-style-history",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Phase 2 pilot deep QC 2026-11-29; 16 decision items applied 2026-11-29; owner-approved release 2026-11-29 (see phase2-pilot-release-2026-11-29.md)",
+    "quality_checked_at": "2026-11-29T01:32:55.323Z",
+    "published_at": "2026-11-29T01:32:55.323Z",
+    "source_hash": "sha256:bf1231c223aa0151bf6824d2b95d6ca19ca50dc49674a7df9bff60d5112307cf",
+    "current_source_hash": "sha256:bf1231c223aa0151bf6824d2b95d6ca19ca50dc49674a7df9bff60d5112307cf",
+    "updated_at": "2026-11-29T01:32:55.323Z"
+  },
+  "the-who-mod-culture-british-style": {
+    "article_id": "0d52528c-4dae-4fb5-8998-508f88e91149",
+    "slug": "the-who-mod-culture-british-style",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Phase 2 pilot deep QC 2026-11-29; 16 decision items applied 2026-11-29; owner-approved release 2026-11-29 (see phase2-pilot-release-2026-11-29.md)",
+    "quality_checked_at": "2026-11-29T01:32:55.323Z",
+    "published_at": "2026-11-29T01:32:55.323Z",
+    "source_hash": "sha256:72e61280ef382a2964d38021cd55392f45a8aa287735b71b17cbe42e1adbd8a1",
+    "current_source_hash": "sha256:72e61280ef382a2964d38021cd55392f45a8aa287735b71b17cbe42e1adbd8a1",
+    "updated_at": "2026-11-29T01:32:55.323Z"
+  },
+  "alan-flusser-art-of-permanent-style": {
+    "article_id": "dff976d7-58c3-4483-ac07-67cde9ae236b",
+    "slug": "alan-flusser-art-of-permanent-style",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Phase 2 pilot deep QC 2026-11-29; 16 decision items applied 2026-11-29; owner-approved release 2026-11-29 (see phase2-pilot-release-2026-11-29.md)",
+    "quality_checked_at": "2026-11-29T01:32:55.323Z",
+    "published_at": "2026-11-29T01:32:55.323Z",
+    "source_hash": "sha256:02c0a035e8155a592b45c5a961ed79f810c401aeec3a753fb5b4e71cdc887e44",
+    "current_source_hash": "sha256:02c0a035e8155a592b45c5a961ed79f810c401aeec3a753fb5b4e71cdc887e44",
+    "updated_at": "2026-11-29T01:32:55.323Z"
+  },
+  "steve-mcqueen-timeless-style": {
+    "article_id": "d89d9ca6-8da7-4b45-86ac-f82aa244a7da",
+    "slug": "steve-mcqueen-timeless-style",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Phase 2 pilot deep QC 2026-11-29; 16 decision items applied 2026-11-29; owner-approved release 2026-11-29 (see phase2-pilot-release-2026-11-29.md)",
+    "quality_checked_at": "2026-11-29T01:32:55.323Z",
+    "published_at": "2026-11-29T01:32:55.323Z",
+    "source_hash": "sha256:562c7852249c49ae1b18c0137891e11975e26cb37efe6df56dd134dc55e1f18d",
+    "current_source_hash": "sha256:562c7852249c49ae1b18c0137891e11975e26cb37efe6df56dd134dc55e1f18d",
+    "updated_at": "2026-11-29T01:32:55.323Z"
+  }
+}

@@ -20,5 +20,38 @@
     "ogLocale": "en_US",
     "prefix": "en",
     "status": "active"
+  },
+  {
+    "code": "fr",
+    "dateLocale": "fr-FR",
+    "dir": "ltr",
+    "hreflang": "fr",
+    "isSource": false,
+    "nativeName": "Français",
+    "ogLocale": "fr_FR",
+    "prefix": "fr",
+    "status": "active"
+  },
+  {
+    "code": "it",
+    "dateLocale": "it-IT",
+    "dir": "ltr",
+    "hreflang": "it",
+    "isSource": false,
+    "nativeName": "Italiano",
+    "ogLocale": "it_IT",
+    "prefix": "it",
+    "status": "active"
+  },
+  {
+    "code": "ko",
+    "dateLocale": "ko-KR",
+    "dir": "ltr",
+    "hreflang": "ko",
+    "isSource": false,
+    "nativeName": "한국어",
+    "ogLocale": "ko_KR",
+    "prefix": "ko",
+    "status": "active"
   }
 ]

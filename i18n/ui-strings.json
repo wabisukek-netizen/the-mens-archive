@@ -1,1 +1,155 @@
-{"_note":"サイト共通文言（設計資料05の ui_strings のファイル版）。日本語の文言は build.mjs 内の既定値（現行サイトの文字列そのもの）を正とし、ここには他言語分だけを置く。en の文言は Phase 1 開発用の暫定訳であり、公開前に人の確認・承認を要する。","en":{"article":{"publishedLabel":"PUBLISHED","referencesHeading":"References & Sources","updatedLabel":"UPDATED"},"breadcrumbLabel":"Breadcrumb","collection":{"archiveDescription":"Every published story on THE MEN’S ARCHIVE, crossing the history, culture, music and craft of menswear.","archiveHeading":"Browse the archive.","archiveIntro":"All published stories, newest first.","archiveTitle":"All Stories | THE MEN’S ARCHIVE","empty":"No stories have been published yet.","eraDescription":"Stories from the {era} on THE MEN’S ARCHIVE.","eraIntro":"Published stories on men's fashion and culture in the {era}.","pageSuffix":" | Page {page}","paginationLabel":"Pagination","topicDescription":"Stories filed under “{topic}” on THE MEN’S ARCHIVE.","topicIntro":"Published stories on {topic}."},"home":{"description":"From royal courts to the street. An archive of men's fashion read through history, music, culture and design.","exploreHeading":"Explore by culture.","exploreIntro":"From royal dress codes to tailoring, music, vintage, mode and street culture.","filterEmpty":"No stories match the selected filters.","heroText":"From royal courts to street culture. Reading the connections between men's fashion and its history, culture, music and design.","heroTitle":"Read the clothes.\nKnow the era.","latestHeading":"Latest stories.","title":"THE MEN’S ARCHIVE | Read the Clothes. Know the Era.","visionHeading":"Read the clothes.<br>Know the era.<br>Inherit the style.","visionText1":"British royal classics, Italian tailoring, American ivy, work and surf, Japanese mode and street. Clothes reflect the values of the time and place that made them.","visionText2":"THE MEN’S ARCHIVE is an independent editorial archive that reads the world's men's fashion together with history, music, culture and craft."},"logoTagline":"Clothes tell the story of their time.","searchAriaLabel":"Search articles","searchPlaceholder":"Search by keyword","skipToContent":"Skip to content"}}
+{
+  "_note": "サイト共通文言（設計資料05の ui_strings のファイル版）。日本語の文言は build.mjs 内の既定値（現行サイトの文字列そのもの）を正とし、ここには他言語分だけを置く。en の文言は Phase 1 開発用の暫定訳であり、公開前に人の確認・承認を要する。",
+  "en": {
+    "article": {
+      "publishedLabel": "PUBLISHED",
+      "referencesHeading": "References & Sources",
+      "updatedLabel": "UPDATED"
+    },
+    "breadcrumbLabel": "Breadcrumb",
+    "collection": {
+      "archiveDescription": "Every published story on THE MEN’S ARCHIVE, crossing the history, culture, music and craft of menswear.",
+      "archiveHeading": "Browse the archive.",
+      "archiveIntro": "All published stories, newest first.",
+      "archiveTitle": "All Stories | THE MEN’S ARCHIVE",
+      "empty": "No stories have been published yet.",
+      "eraDescription": "Stories from the {era} on THE MEN’S ARCHIVE.",
+      "eraIntro": "Published stories on men's fashion and culture in the {era}.",
+      "pageSuffix": " | Page {page}",
+      "paginationLabel": "Pagination",
+      "topicDescription": "Stories filed under “{topic}” on THE MEN’S ARCHIVE.",
+      "topicIntro": "Published stories on {topic}."
+    },
+    "home": {
+      "description": "From royal courts to the street. An archive of men's fashion read through history, music, culture and design.",
+      "exploreHeading": "Explore by culture.",
+      "exploreIntro": "From royal dress codes to tailoring, music, vintage, mode and street culture.",
+      "filterEmpty": "No stories match the selected filters.",
+      "heroText": "From royal courts to street culture. Reading the connections between men's fashion and its history, culture, music and design.",
+      "heroTitle": "Read the clothes.\nKnow the era.",
+      "latestHeading": "Latest stories.",
+      "title": "THE MEN’S ARCHIVE | Read the Clothes. Know the Era.",
+      "visionHeading": "Read the clothes.<br>Know the era.<br>Inherit the style.",
+      "visionText1": "British royal classics, Italian tailoring, American ivy, work and surf, Japanese mode and street. Clothes reflect the values of the time and place that made them.",
+      "visionText2": "THE MEN’S ARCHIVE is an independent editorial archive that reads the world's men's fashion together with history, music, culture and craft."
+    },
+    "logoTagline": "Clothes tell the story of their time.",
+    "searchAriaLabel": "Search articles",
+    "searchPlaceholder": "Search by keyword",
+    "skipToContent": "Skip to content"
+  },
+  "fr": {
+    "article": {
+      "publishedLabel": "PUBLIÉ",
+      "referencesHeading": "Références et sources",
+      "updatedLabel": "MIS À JOUR"
+    },
+    "breadcrumbLabel": "Fil d'Ariane",
+    "collection": {
+      "archiveDescription": "Tous les articles publiés sur THE MEN’S ARCHIVE, à la croisée de l'histoire, de la culture, de la musique et de l'artisanat de la mode masculine.",
+      "archiveHeading": "Parcourir les archives.",
+      "archiveIntro": "Tous les articles publiés, du plus récent au plus ancien.",
+      "archiveTitle": "Tous les articles | THE MEN’S ARCHIVE",
+      "empty": "Aucun article n'a encore été publié.",
+      "eraDescription": "Articles de l'époque {era} sur THE MEN’S ARCHIVE.",
+      "eraIntro": "Articles publiés sur la mode masculine et sa culture à l'époque {era}.",
+      "pageSuffix": " | Page {page}",
+      "paginationLabel": "Pagination",
+      "topicDescription": "Articles classés dans « {topic} » sur THE MEN’S ARCHIVE.",
+      "topicIntro": "Articles publiés sur {topic}."
+    },
+    "home": {
+      "description": "Des cours royales à la rue. Une archive de la mode masculine lue à travers l'histoire, la musique, la culture et le design.",
+      "exploreHeading": "Explorer par culture.",
+      "exploreIntro": "Des codes vestimentaires royaux à la couture, à la musique, au vintage, à la mode et à la culture de rue.",
+      "filterEmpty": "Aucun article ne correspond aux filtres sélectionnés.",
+      "heroText": "Des cours royales à la culture de rue. Lire les liens entre la mode masculine et son histoire, sa culture, sa musique et son design.",
+      "heroTitle": "Lire les vêtements.\nConnaître l'époque.",
+      "latestHeading": "Derniers articles.",
+      "title": "THE MEN’S ARCHIVE | Lire les vêtements. Connaître l'époque.",
+      "visionHeading": "Lire les vêtements.<br>Connaître l'époque.<br>Hériter du style.",
+      "visionText1": "Classiques royaux britanniques, couture italienne, ivy américain, workwear et surf, mode et street japonais. Les vêtements reflètent les valeurs de l'époque et du lieu qui les ont créés.",
+      "visionText2": "THE MEN’S ARCHIVE est une archive éditoriale indépendante qui lit la mode masculine du monde entier avec l'histoire, la musique, la culture et l'artisanat."
+    },
+    "logoTagline": "Les vêtements racontent l'histoire de leur époque.",
+    "searchAriaLabel": "Rechercher des articles",
+    "searchPlaceholder": "Rechercher par mot-clé",
+    "skipToContent": "Aller au contenu"
+  },
+  "it": {
+    "article": {
+      "publishedLabel": "PUBBLICATO",
+      "referencesHeading": "Riferimenti e fonti",
+      "updatedLabel": "AGGIORNATO"
+    },
+    "breadcrumbLabel": "Percorso di navigazione",
+    "collection": {
+      "archiveDescription": "Tutti gli articoli pubblicati su THE MEN’S ARCHIVE, all'incrocio tra storia, cultura, musica e artigianato della moda maschile.",
+      "archiveHeading": "Sfoglia l'archivio.",
+      "archiveIntro": "Tutti gli articoli pubblicati, dal più recente al più antico.",
+      "archiveTitle": "Tutti gli articoli | THE MEN’S ARCHIVE",
+      "empty": "Non è stato ancora pubblicato alcun articolo.",
+      "eraDescription": "Articoli degli anni {era} su THE MEN’S ARCHIVE.",
+      "eraIntro": "Articoli pubblicati sulla moda e la cultura maschile negli {era}.",
+      "pageSuffix": " | Pagina {page}",
+      "paginationLabel": "Impaginazione",
+      "topicDescription": "Articoli nella categoria “{topic}” su THE MEN’S ARCHIVE.",
+      "topicIntro": "Articoli pubblicati su {topic}."
+    },
+    "home": {
+      "description": "Dalle corti reali alla strada. Un archivio della moda maschile letto attraverso la storia, la musica, la cultura e il design.",
+      "exploreHeading": "Esplora per cultura.",
+      "exploreIntro": "Dai codici di abbigliamento reali alla sartoria, alla musica, al vintage, alla moda e alla cultura di strada.",
+      "filterEmpty": "Nessun articolo corrisponde ai filtri selezionati.",
+      "heroText": "Dalle corti reali alla cultura di strada. Leggere i legami tra la moda maschile e la sua storia, la sua cultura, la sua musica e il suo design.",
+      "heroTitle": "Leggere i vestiti.\nConoscere l'epoca.",
+      "latestHeading": "Ultimi articoli.",
+      "title": "THE MEN’S ARCHIVE | Leggere i vestiti. Conoscere l'epoca.",
+      "visionHeading": "Leggere i vestiti.<br>Conoscere l'epoca.<br>Ereditare lo stile.",
+      "visionText1": "Classici reali britannici, sartoria italiana, ivy americano, work e surf, mode e street giapponesi. I vestiti riflettono i valori del tempo e del luogo che li hanno creati.",
+      "visionText2": "THE MEN’S ARCHIVE è un archivio editoriale indipendente che legge la moda maschile di tutto il mondo insieme a storia, musica, cultura e artigianato."
+    },
+    "logoTagline": "I vestiti raccontano la storia del loro tempo.",
+    "searchAriaLabel": "Cerca articoli",
+    "searchPlaceholder": "Cerca per parola chiave",
+    "skipToContent": "Vai al contenuto"
+  },
+  "ko": {
+    "article": {
+      "publishedLabel": "발행",
+      "referencesHeading": "참고 문헌 및 출처",
+      "updatedLabel": "업데이트"
+    },
+    "breadcrumbLabel": "이동 경로",
+    "collection": {
+      "archiveDescription": "남성복의 역사, 문화, 음악, 공예를 아우르는 THE MEN'S ARCHIVE의 모든 공개 기사.",
+      "archiveHeading": "아카이브 둘러보기.",
+      "archiveIntro": "공개된 모든 기사, 최신순.",
+      "archiveTitle": "모든 기사 | THE MEN'S ARCHIVE",
+      "empty": "아직 공개된 기사가 없습니다.",
+      "eraDescription": "{era} 시대의 기사 — THE MEN'S ARCHIVE.",
+      "eraIntro": "{era} 시대의 남성 패션과 문화에 관한 공개 기사.",
+      "pageSuffix": " | {page}페이지",
+      "paginationLabel": "페이지 이동",
+      "topicDescription": "THE MEN'S ARCHIVE의 '{topic}' 관련 기사.",
+      "topicIntro": "{topic}에 관한 공개 기사."
+    },
+    "home": {
+      "description": "왕실의 궁정에서 거리까지. 역사, 음악, 문화, 디자인을 통해 읽는 남성 패션 아카이브.",
+      "exploreHeading": "문화로 탐색하기.",
+      "exploreIntro": "왕실의 드레스 코드부터 테일러링, 음악, 빈티지, 모드, 스트리트 문화까지.",
+      "filterEmpty": "선택한 필터에 맞는 기사가 없습니다.",
+      "heroText": "왕실의 궁정에서 스트리트 문화까지. 남성 패션과 그 역사, 문화, 음악, 디자인의 연결을 읽습니다.",
+      "heroTitle": "옷을 읽다.\n시대를 알다.",
+      "latestHeading": "최신 기사.",
+      "title": "THE MEN'S ARCHIVE | 옷을 읽다. 시대를 알다.",
+      "visionHeading": "옷을 읽다.<br>시대를 알다.<br>스타일을 잇다.",
+      "visionText1": "영국 왕실의 클래식, 이탈리아 테일러링, 아메리칸 아이비, 워크와 서프, 일본의 모드와 스트리트. 옷은 그것을 만든 시대와 장소의 가치관을 반영합니다.",
+      "visionText2": "THE MEN'S ARCHIVE는 세계의 남성 패션을 역사, 음악, 문화, 공예와 함께 읽는 독립 편집 아카이브입니다."
+    },
+    "logoTagline": "옷은 그 시대의 이야기를 전합니다.",
+    "searchAriaLabel": "기사 검색",
+    "searchPlaceholder": "키워드로 검색",
+    "skipToContent": "본문으로 이동"
+  }
+}
