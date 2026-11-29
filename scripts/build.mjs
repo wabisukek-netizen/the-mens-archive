@@ -31,7 +31,11 @@ const dateLabel = (v, locale='ja-JP') => { const d = new Date(v || ''); return N
 const isPublished = a => a?.published === true || a?.status === 'published';
 const articleTitle = a => a?.title || a?.name || '無題';
 const articleBody = a => a?.body || a?.content || '';
-const desc = a => (a?.description || a?.excerpt || articleBody(a).replace(/[#*_>`\n]/g,' ').replace(/\s+/g,' ').trim()).slice(0,180);
+// 説明文（メタディスクリプション等）は切り捨てない（2026-11-29 国際SEO P0修正）。
+// 旧実装の末尾の slice(0,180) が、180字を超える英語メタを文の途中（単語の途中を含む）で
+// 切っていた（日・仏・伊・韓は全本180字以内のため無症状だった）。長さの管理は文面側
+// （翻訳ストア／正本データ）で行い、上限超過はビルド時の警告で知らせる（記事生成時）。
+const desc = a => (a?.description || a?.excerpt || articleBody(a).replace(/[#*_>`\n]/g,' ').replace(/\s+/g,' ').trim());
 
 // ---------------------------------------------------------------------------
 // 多言語基盤（Phase 1）
@@ -429,6 +433,8 @@ async function main() {
       const updatedAt = iso(a.updatedAt||a.publishedAt||a.createdAt) || publishedAt;
       const titleFull = `${articleTitle(a)} | THE MEN’S ARCHIVE`;
       const description = desc(a);
+      // 再発防止: 説明文が目安（180字）を超えたら切り捨てず警告する。文面の短縮はストア側で行う。
+      if (description.length > 180) warnings.push(`[seo] ${view.code}/${a.slug}: description is ${description.length} chars, over the 180-char guideline. It was NOT truncated; shorten the stored text.`);
       const author = a.author ? {'@type':'Person',name:a.author,...(a.authorUrl?{url:a.authorUrl}:{})} : {'@type':'Organization','@id':SITE_URL+'/#organization',name:'THE MEN’S ARCHIVE'};
       const blog = {'@type':'BlogPosting','@id':canonical+'#article',headline:articleTitle(a),description,url:canonical,mainEntityOfPage:{'@id':canonical+'#webpage'},datePublished:publishedAt,dateModified:updatedAt,author,publisher:{'@id':SITE_URL+'/#organization'},inLanguage:view.hreflang,articleSection:a.topic||undefined,keywords:Array.isArray(a.tags)?a.tags.join(', '):undefined,image:image?[image]:undefined};
       const crumbs = {'@type':'BreadcrumbList',itemListElement:[
