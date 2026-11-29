@@ -349,5 +349,18 @@
     "source_hash": "sha256:79df07a97ade3885c88b20c011ecb1319eaa09e1f3865e0bd41286c386008ff2",
     "current_source_hash": "sha256:79df07a97ade3885c88b20c011ecb1319eaa09e1f3865e0bd41286c386008ff2",
     "updated_at": "2026-11-28T23:54:16.990Z"
+  },
+  "levis-big-e-vintage-denim-history": {
+    "article_id": "61b6ff9c-921a-455b-949e-736300bedb7b",
+    "slug": "levis-big-e-vintage-denim-history",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "BIG E translation QC 2026-11-29 (see big-e-translation-2026-11-29.md)",
+    "quality_checked_at": "2026-11-29T00:53:56.156Z",
+    "published_at": "2026-11-29T00:53:56.156Z",
+    "source_hash": "sha256:8d494318dbe2cb76b66d08a031881b36463f0afd43e4031fd9009efb54ff233d",
+    "current_source_hash": "sha256:8d494318dbe2cb76b66d08a031881b36463f0afd43e4031fd9009efb54ff233d",
+    "updated_at": "2026-11-29T00:53:56.156Z"
   }
 }
