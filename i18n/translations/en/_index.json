@@ -16,14 +16,14 @@
     "article_id": "6bf86e04-95df-4017-adae-1ae3bb7bed5b",
     "slug": "harrington-jacket-british-style-history",
     "status": "published",
-    "current_version": 1,
-    "published_version": 1,
-    "quality_checked_by": "integration QC 2026-11-29 (development only; see integration-qc-2026-11-29.md)",
-    "quality_checked_at": "2026-11-28T23:54:16.990Z",
-    "published_at": "2026-11-28T23:54:16.990Z",
+    "current_version": 2,
+    "published_version": 2,
+    "quality_checked_by": "Glossary confirmation fix 2026-11-29 (GT-238/GT-243, Kataoka decision; mechanical collation passed)",
+    "quality_checked_at": "2026-11-29T00:55:11.000Z",
+    "published_at": "2026-11-29T00:55:11.000Z",
     "source_hash": "sha256:bf1231c223aa0151bf6824d2b95d6ca19ca50dc49674a7df9bff60d5112307cf",
     "current_source_hash": "sha256:bf1231c223aa0151bf6824d2b95d6ca19ca50dc49674a7df9bff60d5112307cf",
-    "updated_at": "2026-11-28T23:54:16.990Z"
+    "updated_at": "2026-11-29T00:55:11.000Z"
   },
   "the-who-mod-culture-british-style": {
     "article_id": "0d52528c-4dae-4fb5-8998-508f88e91149",
@@ -55,14 +55,14 @@
     "article_id": "d89d9ca6-8da7-4b45-86ac-f82aa244a7da",
     "slug": "steve-mcqueen-timeless-style",
     "status": "published",
-    "current_version": 1,
-    "published_version": 1,
-    "quality_checked_by": "integration QC 2026-11-29 (development only; see integration-qc-2026-11-29.md)",
-    "quality_checked_at": "2026-11-28T23:54:16.990Z",
-    "published_at": "2026-11-28T23:54:16.990Z",
+    "current_version": 2,
+    "published_version": 2,
+    "quality_checked_by": "Glossary confirmation fix 2026-11-29 (GT-238/GT-243, Kataoka decision; mechanical collation passed)",
+    "quality_checked_at": "2026-11-29T00:55:11.000Z",
+    "published_at": "2026-11-29T00:55:11.000Z",
     "source_hash": "sha256:562c7852249c49ae1b18c0137891e11975e26cb37efe6df56dd134dc55e1f18d",
     "current_source_hash": "sha256:562c7852249c49ae1b18c0137891e11975e26cb37efe6df56dd134dc55e1f18d",
-    "updated_at": "2026-11-28T23:54:16.990Z"
+    "updated_at": "2026-11-29T00:55:11.000Z"
   },
   "reading-fashion-understanding-history": {
     "article_id": "81740306-1462-48ee-aae9-494baefd9077",
