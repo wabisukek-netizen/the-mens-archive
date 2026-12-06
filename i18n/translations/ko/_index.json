@@ -375,5 +375,70 @@
     "source_hash": "sha256:1e8aa1d6063060049e6c96f19720542bdf3c60fdce51e9c973c1cdc5ff922820",
     "current_source_hash": "sha256:1e8aa1d6063060049e6c96f19720542bdf3c60fdce51e9c973c1cdc5ff922820",
     "updated_at": "2026-11-30T00:27:03.611Z"
+  },
+  "b3-flight-jacket-history": {
+    "article_id": "0349f64b-408a-4ef0-b4b3-794f4c93b76d",
+    "slug": "b3-flight-jacket-history",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Semantic QC 2026-12-02 (7 viewpoints pass, no escalations; mechanical QC pass on v1); daily detection-job session",
+    "quality_checked_at": "2026-12-01T23:54:22.528989Z",
+    "published_at": "2026-12-06T05:20:58.001Z",
+    "source_hash": "sha256:0de33b6a2e0cccaefea4e700449b3ee4c5fb7204b1b3e56f3d02577dbb219cdd",
+    "current_source_hash": "sha256:0de33b6a2e0cccaefea4e700449b3ee4c5fb7204b1b3e56f3d02577dbb219cdd",
+    "updated_at": "2026-12-06T05:20:58.001Z"
+  },
+  "plein-soleil-mediterranean-elegance": {
+    "article_id": "d5c92001-22ce-4a74-bbe5-7f63b3ece03c",
+    "slug": "plein-soleil-mediterranean-elegance",
+    "status": "published",
+    "current_version": 4,
+    "published_version": 4,
+    "quality_checked_by": "Semantic QC 2026-12-03 (7 viewpoints pass, no escalations; mechanical QC pass on v4); daily detection-job session",
+    "quality_checked_at": "2026-12-03T00:08:53.314881Z",
+    "published_at": "2026-12-06T05:20:58.001Z",
+    "source_hash": "sha256:d9585200cd274338d2d89dff9f5754a51516b142249c4b036977ed269af50b70",
+    "current_source_hash": "sha256:d9585200cd274338d2d89dff9f5754a51516b142249c4b036977ed269af50b70",
+    "updated_at": "2026-12-06T05:20:58.001Z"
+  },
+  "ralph-lauren-american-dream-fashion-history": {
+    "article_id": "a32038c9-f805-485f-8212-0b3da3f2cf9e",
+    "slug": "ralph-lauren-american-dream-fashion-history",
+    "status": "published",
+    "current_version": 5,
+    "published_version": 5,
+    "quality_checked_by": "Semantic QC 2026-12-04 (7 viewpoints pass, no escalations; mechanical QC pass on 2026-12-04T00:07:00.443Z)",
+    "quality_checked_at": "2026-12-04T00:15:24.000Z",
+    "published_at": "2026-12-06T05:20:58.001Z",
+    "source_hash": "sha256:c85a6ebf880a13ebdf4587a129240c5e18b464191c447fb0cd745e27252a8194",
+    "current_source_hash": "sha256:c85a6ebf880a13ebdf4587a129240c5e18b464191c447fb0cd745e27252a8194",
+    "updated_at": "2026-12-06T05:20:58.001Z"
+  },
+  "navy-blazer-history-and-culture": {
+    "article_id": "33fd7b09-cac0-4bd2-91a0-ab8a3ae7efe4",
+    "slug": "navy-blazer-history-and-culture",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Semantic QC 2026-12-06 (7 viewpoints pass, no escalations; mechanical QC pass on 2026-12-06T05:13:07.436Z)",
+    "quality_checked_at": "2026-12-06T05:18:01.151Z",
+    "published_at": "2026-12-06T05:20:58.001Z",
+    "source_hash": "sha256:c983f40c0c5f10dba3bea528d5e8ae7a54092383dab6c22861e1f6048603759d",
+    "current_source_hash": "sha256:c983f40c0c5f10dba3bea528d5e8ae7a54092383dab6c22861e1f6048603759d",
+    "updated_at": "2026-12-06T05:20:58.001Z"
+  },
+  "alden-american-shoe-history-and-culture": {
+    "article_id": "8f0c0b51-b327-43a6-b4cc-9bfd8f39aee5",
+    "slug": "alden-american-shoe-history-and-culture",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Semantic QC 2026-12-06 (7 viewpoints pass, no escalations; mechanical QC pass on 2026-12-06T05:13:11.945Z)",
+    "quality_checked_at": "2026-12-06T05:18:01.151Z",
+    "published_at": "2026-12-06T05:20:58.001Z",
+    "source_hash": "sha256:7255a999fad5ca137417f0bbb21b9bed1a8e8a4dc6e531af27df6bea80517e6e",
+    "current_source_hash": "sha256:7255a999fad5ca137417f0bbb21b9bed1a8e8a4dc6e531af27df6bea80517e6e",
+    "updated_at": "2026-12-06T05:20:58.001Z"
   }
 }
