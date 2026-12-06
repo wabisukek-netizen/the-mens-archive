@@ -73,3 +73,4 @@ This fixture includes one published and one draft article. The draft must never 
 ## Release log
 
 - 2026-11-30: Hero illustration of `levis-big-e-vintage-denim-history` replaced — the Levi's tab now reads `LEVI'S` with a capital E (the previous illustration showed a lowercase e). New image object: `archive-media/96a46e1c-6810-440a-9138-522c0cf6ac65.jpg`; the article's `doc.image` was updated to match (previous object retained for rollback). Alt texts already described the capital-E tab, so no text changes. This entry also serves as the rebuild trigger for Cloudflare Pages.
+- 2026-12-06: Hero image of `plein-soleil-mediterranean-elegance` replaced with the new Gucci bit-loafer photograph (no shoebox) — rebuild trigger
