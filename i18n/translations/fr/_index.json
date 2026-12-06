@@ -440,5 +440,18 @@
     "source_hash": "sha256:7255a999fad5ca137417f0bbb21b9bed1a8e8a4dc6e531af27df6bea80517e6e",
     "current_source_hash": "sha256:7255a999fad5ca137417f0bbb21b9bed1a8e8a4dc6e531af27df6bea80517e6e",
     "updated_at": "2026-12-06T05:20:58.001Z"
+  },
+  "take-ivy-1965-american-campus-culture": {
+    "article_id": "591e5391-06ed-4d34-878e-beedd6bb8004",
+    "slug": "take-ivy-1965-american-campus-culture",
+    "status": "published",
+    "current_version": 3,
+    "published_version": 3,
+    "quality_checked_by": "Semantic QC 2026-12-01 (7 viewpoints pass, no escalations; mechanical QC pass on v3); daily detection-job session",
+    "quality_checked_at": "2026-12-01T00:30:23.613979Z",
+    "published_at": "2026-12-01T03:55:49.510Z",
+    "source_hash": "sha256:b44f7dd341b5dd768e9a600eeb06215d072d8ca36458d97dd52548e3512d52d7",
+    "current_source_hash": "sha256:b44f7dd341b5dd768e9a600eeb06215d072d8ca36458d97dd52548e3512d52d7",
+    "updated_at": "2026-12-01T03:55:49.510Z"
   }
 }
