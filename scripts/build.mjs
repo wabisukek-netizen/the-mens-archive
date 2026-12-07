@@ -387,7 +387,12 @@ async function main() {
 
   const topics = Array.isArray(data.topics)&&data.topics.length ? data.topics : [...new Set(published.map(a=>a.topic).filter(Boolean))];
   const eras = Array.isArray(data.eras)&&data.eras.length ? data.eras : [...new Set(published.map(a=>a.era).filter(Boolean))];
-  const homeTemplate = await readText('index.template.html');
+  const homeTemplateRaw = await readText('index.template.html');
+  // public.js は素のパスで参照すると、配信側の max-age=14400（4時間）キャッシュにより
+  // 更新後も来訪者のブラウザが旧版を使い続ける（2026-12-07 案C修正が iPhone に届かなかった原因）。
+  // 内容ハッシュ付きURLで参照し、内容が変われば必ず新しいURLになるようにする。
+  const publicJsVersion = crypto.createHash('sha256').update(await fs.readFile(path.join(source, 'public.js'))).digest('hex').slice(0, 10);
+  const homeTemplate = homeTemplateRaw.replace('src="/public.js"', `src="/public.js?v=${publicJsVersion}"`);
   const articleTemplate = await readText('article.template.html');
   const collectionTemplate = await readText('collection.template.html');
   const sitemapUrls = new Map(); // langCode -> [{loc,lastmod}]
