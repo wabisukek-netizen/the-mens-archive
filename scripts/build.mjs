@@ -406,7 +406,7 @@ async function main() {
       {'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:homeTitle,description:homeDescription,isPartOf:{'@id':SITE_URL+'/#website'},inLanguage:view.hreflang},
       {'@type':'ItemList',itemListElement:list.slice(0,12).map((a,i)=>({'@type':'ListItem',position:i+1,url:absUrl(view, `/articles/${a.slug}/`),name:articleTitle(a)}))}
     ]};
-    const topicCards = topics.map((t,i)=>{const n=list.filter(a=>a.topic===t).length;return `<button class="topic-card" data-topic-jump="${attr(t)}"><span class="topic-no">${String(i+1).padStart(2,'0')}</span><strong>${esc(t)}</strong><span>${n} ARTICLES</span></button>`;}).join('');
+    const topicCards = topics.map((t,i)=>{const n=list.filter(a=>a.topic===t).length;return `<button class="topic-card" data-topic-jump="${attr(t)}" data-topic-url="${attr(prefixPath(view, `/topics/${slugify(t)}/`))}"><span class="topic-no">${String(i+1).padStart(2,'0')}</span><strong>${esc(t)}</strong><span>${n} ARTICLES</span></button>`;}).join('');
     const nav = topics.slice(0,7).map(t=>`<a href="${prefixPath(view, `/topics/${slugify(t)}/`)}">${esc(t)}<span>${list.filter(a=>a.topic===t).length} articles</span></a>`).join('');
     const home = replaceAll(homeTemplate,{
       HTML_LANG:attr(view.hreflang),DIR_ATTR:view.lang.dir==='rtl'?' dir="rtl"':'',HREFLANG_LINKS:hreflangLinks(alts, absUrl(sourceView, '/')),OG_LOCALE:ogLocaleTags(view, builtViews),
@@ -416,7 +416,7 @@ async function main() {
       VISION_HEADING:view.ui.home.visionHeading,VISION_TEXT_1:esc(view.ui.home.visionText1),VISION_TEXT_2:esc(view.ui.home.visionText2),
       HOME_TITLE:esc(homeTitle),HOME_DESCRIPTION:attr(homeDescription),HOME_CANONICAL:homeUrl,HOME_JSONLD:jsonScript(homeGraph),CATEGORY_NAV:nav,
       HERO_TITLE:esc(view.ui.home.heroTitle ?? data.hero?.title ?? '服を読む。時代を知る。').replace(/\n/g,'<br>'),HERO_TEXT:esc(view.ui.home.heroText ?? data.hero?.text ?? '王室からストリートまで。メンズファッションを通じて、歴史・文化・音楽・デザインのつながりを読み解く。'),
-      TOPIC_CARDS:topicCards,ARTICLE_COUNT:list.length,TOPIC_OPTIONS:'<option value="">ALL TOPICS</option>'+topics.map(t=>`<option value="${attr(t)}">${esc(t)}</option>`).join(''),ERA_OPTIONS:'<option value="">ALL ERAS</option>'+eras.map(e=>`<option value="${attr(e)}">${esc(e)}</option>`).join(''),ARTICLE_CARDS:list.slice(0,12).map(a => card(a, view)).join('')||`<p class="empty">${esc(view.ui.collection.empty)}</p>`
+      TOPIC_CARDS:topicCards,ARTICLE_COUNT:list.length,TOPIC_OPTIONS:'<option value="">ALL TOPICS</option>'+topics.map(t=>`<option value="${attr(t)}" data-url="${attr(prefixPath(view, `/topics/${slugify(t)}/`))}">${esc(t)}</option>`).join(''),ERA_OPTIONS:'<option value="">ALL ERAS</option>'+eras.map(e=>`<option value="${attr(e)}" data-url="${attr(prefixPath(view, `/eras/${slugify(e)}/`))}">${esc(e)}</option>`).join(''),ARTICLE_CARDS:list.slice(0,12).map(a => card(a, view)).join('')||`<p class="empty">${esc(view.ui.collection.empty)}</p>`
     });
     // Naver Search Advisor ownership verification: meta tag method, root homepage only.
     const homeOut = view.prefix ? home : home.replace('<head>', '<head>\n  <meta name="naver-site-verification" content="75188fd44592deed3b8ef771b2e009d7c0697799" />');
