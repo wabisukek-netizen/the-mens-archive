@@ -466,5 +466,18 @@
     "source_hash": "sha256:4b934ef805b5843ab60df51cce1995c8ea085d49a74d0b86f5beb861e8a703f2",
     "current_source_hash": "sha256:4b934ef805b5843ab60df51cce1995c8ea085d49a74d0b86f5beb861e8a703f2",
     "updated_at": "2026-12-08T04:40:29.172Z"
+  },
+  "pitti-uomo-history-and-menswear-culture": {
+    "article_id": "a5b5ed21-0a73-46de-88be-1b5e17658b06",
+    "slug": "pitti-uomo-history-and-menswear-culture",
+    "status": "published",
+    "current_version": 2,
+    "published_version": 2,
+    "quality_checked_by": "レビュー担当セッション 2026-12-08（意味QC・it）",
+    "quality_checked_at": "2026-12-08T04:48:31Z",
+    "published_at": "2026-12-08T05:27:48.695Z",
+    "source_hash": "sha256:28b0e76f2637262ccb78720387aaa10aa2ef4d7eea1e5a44e52e355dfb3c0798",
+    "current_source_hash": "sha256:28b0e76f2637262ccb78720387aaa10aa2ef4d7eea1e5a44e52e355dfb3c0798",
+    "updated_at": "2026-12-08T05:27:48.695Z"
   }
 }
