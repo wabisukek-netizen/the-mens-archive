@@ -479,5 +479,70 @@
     "source_hash": "sha256:28b0e76f2637262ccb78720387aaa10aa2ef4d7eea1e5a44e52e355dfb3c0798",
     "current_source_hash": "sha256:28b0e76f2637262ccb78720387aaa10aa2ef4d7eea1e5a44e52e355dfb3c0798",
     "updated_at": "2026-12-08T05:27:48.695Z"
+  },
+  "silvano-lattanzi-art-of-handmade-shoes": {
+    "article_id": "7e1e1ffb-d177-480e-ae87-d024ca1c401f",
+    "slug": "silvano-lattanzi-art-of-handmade-shoes",
+    "status": "published",
+    "current_version": 2,
+    "published_version": 2,
+    "quality_checked_by": "レビュー担当セッション 2026-12-09（意味QC・fr）",
+    "quality_checked_at": "2026-12-08T23:49:21Z",
+    "published_at": "2026-12-13T04:47:23.794Z",
+    "source_hash": "sha256:5655e28c2dcbe21ed53cc283c975e93f02172da5ba7881ac5f7a8793d2effe56",
+    "current_source_hash": "sha256:5655e28c2dcbe21ed53cc283c975e93f02172da5ba7881ac5f7a8793d2effe56",
+    "updated_at": "2026-12-13T04:47:23.794Z"
+  },
+  "ma1-flight-jacket-history": {
+    "article_id": "f80fe7da-b2a8-4811-a486-6f04ceaae573",
+    "slug": "ma1-flight-jacket-history",
+    "status": "published",
+    "current_version": 2,
+    "published_version": 2,
+    "quality_checked_by": "レビュー担当セッション 2026-12-13（意味QC・fr）",
+    "quality_checked_at": "2026-12-13T04:40:25Z",
+    "published_at": "2026-12-13T04:47:23.794Z",
+    "source_hash": "sha256:d0c9a798664ef03abf778796952894b583f4d4b1db43417771e667047819e87d",
+    "current_source_hash": "sha256:d0c9a798664ef03abf778796952894b583f4d4b1db43417771e667047819e87d",
+    "updated_at": "2026-12-13T04:47:23.794Z"
+  },
+  "m51-fishtail-parka-history": {
+    "article_id": "d707ff62-84c8-4a2a-95ec-22223de1c494",
+    "slug": "m51-fishtail-parka-history",
+    "status": "published",
+    "current_version": 4,
+    "published_version": 4,
+    "quality_checked_by": "レビュー担当セッション 2026-12-13（意味QC・fr）",
+    "quality_checked_at": "2026-12-13T04:44:08.000Z",
+    "published_at": "2026-12-13T04:47:23.794Z",
+    "source_hash": "sha256:45afb57fa27b4196ef33aab8359b226e8f4cceeb9e78deb7de4be444013c5d4d",
+    "current_source_hash": "sha256:45afb57fa27b4196ef33aab8359b226e8f4cceeb9e78deb7de4be444013c5d4d",
+    "updated_at": "2026-12-13T04:47:23.794Z"
+  },
+  "b6-flight-jacket-history": {
+    "article_id": "34e88fec-1d98-4014-baa2-098722c9064a",
+    "slug": "b6-flight-jacket-history",
+    "status": "published",
+    "current_version": 2,
+    "published_version": 2,
+    "quality_checked_by": "レビュー担当セッション 2026-12-13（意味QC・fr）",
+    "quality_checked_at": "2026-12-13T04:40:11.079Z",
+    "published_at": "2026-12-13T04:47:23.794Z",
+    "source_hash": "sha256:3f3b54a288c0c8eb88d00220c4b025a92b97cab40db538bd49a3018b499679dd",
+    "current_source_hash": "sha256:3f3b54a288c0c8eb88d00220c4b025a92b97cab40db538bd49a3018b499679dd",
+    "updated_at": "2026-12-13T04:47:23.794Z"
+  },
+  "hermes-history-and-artisan-culture": {
+    "article_id": "26dd1fab-aecb-457a-a79a-8887e5ca00e6",
+    "slug": "hermes-history-and-artisan-culture",
+    "status": "published",
+    "current_version": 3,
+    "published_version": 3,
+    "quality_checked_by": "レビュー担当セッション 2026-12-13（意味QC・fr）",
+    "quality_checked_at": "2026-12-13T04:40:16.000Z",
+    "published_at": "2026-12-13T04:47:23.794Z",
+    "source_hash": "sha256:2c1c428adc9d0febff871ea05ed40ad39036eca98def002922534e18b2a18546",
+    "current_source_hash": "sha256:2c1c428adc9d0febff871ea05ed40ad39036eca98def002922534e18b2a18546",
+    "updated_at": "2026-12-13T04:47:23.794Z"
   }
 }
