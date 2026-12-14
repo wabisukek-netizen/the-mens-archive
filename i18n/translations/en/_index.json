@@ -376,6 +376,19 @@
     "current_source_hash": "sha256:1e8aa1d6063060049e6c96f19720542bdf3c60fdce51e9c973c1cdc5ff922820",
     "updated_at": "2026-11-30T00:27:03.611Z"
   },
+  "take-ivy-1965-american-campus-culture": {
+    "article_id": "591e5391-06ed-4d34-878e-beedd6bb8004",
+    "slug": "take-ivy-1965-american-campus-culture",
+    "status": "published",
+    "current_version": 4,
+    "published_version": 4,
+    "quality_checked_by": "Semantic QC 2026-12-01 (7 viewpoints pass, no escalations; mechanical QC pass on v4); daily detection-job session",
+    "quality_checked_at": "2026-12-01T00:30:23.613979Z",
+    "published_at": "2026-12-01T03:55:49.510Z",
+    "source_hash": "sha256:b44f7dd341b5dd768e9a600eeb06215d072d8ca36458d97dd52548e3512d52d7",
+    "current_source_hash": "sha256:b44f7dd341b5dd768e9a600eeb06215d072d8ca36458d97dd52548e3512d52d7",
+    "updated_at": "2026-12-01T03:55:49.510Z"
+  },
   "b3-flight-jacket-history": {
     "article_id": "0349f64b-408a-4ef0-b4b3-794f4c93b76d",
     "slug": "b3-flight-jacket-history",
@@ -440,19 +453,6 @@
     "source_hash": "sha256:7255a999fad5ca137417f0bbb21b9bed1a8e8a4dc6e531af27df6bea80517e6e",
     "current_source_hash": "sha256:7255a999fad5ca137417f0bbb21b9bed1a8e8a4dc6e531af27df6bea80517e6e",
     "updated_at": "2026-12-06T05:20:58.001Z"
-  },
-  "take-ivy-1965-american-campus-culture": {
-    "article_id": "591e5391-06ed-4d34-878e-beedd6bb8004",
-    "slug": "take-ivy-1965-american-campus-culture",
-    "status": "published",
-    "current_version": 4,
-    "published_version": 4,
-    "quality_checked_by": "Semantic QC 2026-12-01 (7 viewpoints pass, no escalations; mechanical QC pass on v4); daily detection-job session",
-    "quality_checked_at": "2026-12-01T00:30:23.613979Z",
-    "published_at": "2026-12-01T03:55:49.510Z",
-    "source_hash": "sha256:b44f7dd341b5dd768e9a600eeb06215d072d8ca36458d97dd52548e3512d52d7",
-    "current_source_hash": "sha256:b44f7dd341b5dd768e9a600eeb06215d072d8ca36458d97dd52548e3512d52d7",
-    "updated_at": "2026-12-01T03:55:49.510Z"
   },
   "italian-sartoria-history-and-craftsmanship": {
     "article_id": "f4fce888-5f05-4b1d-bb9e-af8468f973f2",
@@ -544,5 +544,18 @@
     "source_hash": "sha256:2c1c428adc9d0febff871ea05ed40ad39036eca98def002922534e18b2a18546",
     "current_source_hash": "sha256:2c1c428adc9d0febff871ea05ed40ad39036eca98def002922534e18b2a18546",
     "updated_at": "2026-12-13T04:47:23.794Z"
+  },
+  "french-work-jacket-history-and-culture": {
+    "article_id": "2102793d-b157-4355-b8e6-72798903fa2f",
+    "slug": "french-work-jacket-history-and-culture",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC 2026-12-14 (7 viewpoints, protocol automation/semantic-qc-protocol.md)",
+    "quality_checked_at": "2026-12-13T23:51:01.000Z",
+    "published_at": "2026-12-14T00:17:43.760Z",
+    "source_hash": "sha256:5240a4b7ba861cf83818671799a11ca0919350c0cca5cae00aff1ca28870865d",
+    "current_source_hash": "sha256:5240a4b7ba861cf83818671799a11ca0919350c0cca5cae00aff1ca28870865d",
+    "updated_at": "2026-12-14T00:17:43.760Z"
   }
 }
