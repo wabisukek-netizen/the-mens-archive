@@ -77,3 +77,5 @@ This fixture includes one published and one draft article. The draft must never 
 - 2026-12-07: New article `italian-sartoria-history-and-craftsmanship` published in Japanese — hero image `archive-media/8181017e-da41-4207-b43d-977152ebb30e.jpg` — rebuild trigger
 - 2026-12-07: Top-page topic/era selectors now navigate to the static collection pages (`/topics/<slug>/`, `/eras/<slug>/`) instead of filtering only the 12 latest cards (fix C) — rebuild trigger
 - 2026-12-07: Home page now references `public.js` with a content-hash version query (`/public.js?v=<hash>`) so browsers stop reusing the pre-fix cached script (assets are served with max-age=14400) — rebuild trigger
+
+<!-- rebuild: comme-des-garcons hero image 2026-12-17 -->
