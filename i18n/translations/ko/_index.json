@@ -583,5 +583,44 @@
     "source_hash": "sha256:1a12fb43885732745012364c61c9e929a29ba29383c0b5aa5626391f5dc320e8",
     "current_source_hash": "sha256:1a12fb43885732745012364c61c9e929a29ba29383c0b5aa5626391f5dc320e8",
     "updated_at": "2026-12-16T01:29:30.432Z"
+  },
+  "comme-des-garcons-rei-kawakubo-revolution": {
+    "article_id": "bfb63c93-845f-4660-a96c-1db4b4fdd6a8",
+    "slug": "comme-des-garcons-rei-kawakubo-revolution",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC session",
+    "quality_checked_at": "2026-12-18T00:13:17Z",
+    "published_at": "2026-12-20T05:52:20.533Z",
+    "source_hash": "sha256:794907c24c8554a9f00a773566a68263e3fdbfd47959243f4136d5e86b984a31",
+    "current_source_hash": "sha256:794907c24c8554a9f00a773566a68263e3fdbfd47959243f4136d5e86b984a31",
+    "updated_at": "2026-12-20T05:52:20.533Z"
+  },
+  "yohji-yamamoto-black-fashion-philosophy": {
+    "article_id": "a73ddfd9-c4d9-44f2-a5ef-39d0836a4dbe",
+    "slug": "yohji-yamamoto-black-fashion-philosophy",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC session",
+    "quality_checked_at": "2026-12-18T23:57:33Z",
+    "published_at": "2026-12-20T05:52:20.533Z",
+    "source_hash": "sha256:f07b9499b4394ef22ecfa28a944d8ac559158da266d50fd1315df2d348cea072",
+    "current_source_hash": "sha256:f07b9499b4394ef22ecfa28a944d8ac559158da266d50fd1315df2d348cea072",
+    "updated_at": "2026-12-20T05:52:20.533Z"
+  },
+  "issey-miyake-clothing-structure-and-freedom": {
+    "article_id": "6ebb333f-bdf6-4f36-97b6-fd6e49f40ff7",
+    "slug": "issey-miyake-clothing-structure-and-freedom",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC session",
+    "quality_checked_at": "2026-12-19T23:49:31.000Z",
+    "published_at": "2026-12-20T05:52:20.533Z",
+    "source_hash": "sha256:99c49bb07c3fdba5903dd6a2638ddcdecbec17b9edd4a6483349087fcf84b750",
+    "current_source_hash": "sha256:99c49bb07c3fdba5903dd6a2638ddcdecbec17b9edd4a6483349087fcf84b750",
+    "updated_at": "2026-12-20T05:52:20.533Z"
   }
 }
