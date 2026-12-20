@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import crypto from 'node:crypto';
@@ -26,6 +27,32 @@ const attr = esc;
 const slugify = (v='') => String(v).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/-+/g,'-') || 'archive';
 const jsonScript = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')}</script>`;
 const abs = p => /^https?:\/\//i.test(p||'') ? p : p ? `${SUPABASE_URL}/storage/v1/object/public/archive-media/${encodeURIComponent(p).replace(/%2F/g,'/')}` : '';
+
+// 画像配信最適化（2026-12-20）: 公開画像は事前生成したWebP（images/）を
+// Cloudflare Pagesから配信し、Supabase egressを公開アクセスから切り離す。
+// マニフェストにない画像（新規追加直後など）は従来のSupabase URLへ
+// フォールバックするため表示は壊れない。原本はSupabaseに保持する。
+const imageManifest = (() => {
+  try {
+    const list = JSON.parse(fsSync.readFileSync(path.join(root, 'images', 'image-manifest.json'), 'utf8'));
+    const map = new Map();
+    for (const e of list) map.set(e.name.replace(/\.[^.]+$/, ''), e);
+    return map;
+  } catch { return new Map(); }
+})();
+const imgEntry = p => {
+  if (!p) return null;
+  const name = String(p).split('/').pop().split('?')[0];
+  return imageManifest.get(name.replace(/\.[^.]+$/, '')) || null;
+};
+const imgAbs = p => { const e = imgEntry(p); return e ? SITE_URL + e.large.path : abs(p); };
+const imgTag = (p, alt, variant, extra) => {
+  const e = imgEntry(p);
+  if (!e) return `<img src="${attr(abs(p))}" alt="${attr(alt)}" ${extra}>`;
+  const main = variant === 'thumb' ? e.thumb : e.large;
+  const sizes = variant === 'thumb' ? '(max-width: 720px) 100vw, 800px' : '(max-width: 720px) 100vw, 1200px';
+  return `<img src="${attr(main.path)}" srcset="${attr(e.thumb.path)} ${e.thumb.width}w, ${attr(e.large.path)} ${e.large.width}w" sizes="${sizes}" width="${main.width}" height="${main.height}" alt="${attr(alt)}" ${extra}>`;
+};
 const iso = v => { const d = new Date(v || ''); return Number.isNaN(d.getTime()) ? '' : d.toISOString(); };
 const dateLabel = (v, locale='ja-JP') => { const d = new Date(v || ''); return Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'Asia/Tokyo'}).format(d); };
 const isPublished = a => a?.published === true || a?.status === 'published';
@@ -215,10 +242,9 @@ function parseImgAttrs(spec='') {
 }
 function renderImageToken(spec='') {
   const a = parseImgAttrs(spec);
-  const src = abs(a.src || '');
-  if (!src) return '';
+  if (!a.src) return '';
   const cap = [a.caption, a.credit].filter(Boolean).join(' — ');
-  return `<figure class="article-figure body-figure"><img src="${attr(src)}" alt="${attr(a.alt||'')}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
+  return `<figure class="article-figure body-figure">${imgTag(a.src, a.alt||'', 'large', 'loading="lazy"')}${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
 }
 
 function renderInline(line, linkTargets, view) {
@@ -293,7 +319,7 @@ function relatedArticles(a, published) {
 function cardLite(a, view) {
   const url = prefixPath(view, `/articles/${a.slug}/`);
   const image = abs(a.image || a.imagePath || '');
-  return `<article class="story"><a class="stretched" href="${url}"><div class="story-image ${image?'':'placeholder'}">${image?`<img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" loading="lazy">`:'<span>THE MEN’S ARCHIVE</span>'}</div><div class="story-copy"><div class="eyebrow">${esc(a.topic||'')}${a.topic&&a.era?' / ':''}${esc(a.era||'')}</div><h3>${esc(articleTitle(a))}</h3>${a.subtitle?`<p class="story-sub">${esc(a.subtitle)}</p>`:''}<p>${esc(desc(a))}</p><div class="story-foot"><span>${esc(dateLabel(a.publishedAt||a.updatedAt, view.dateLocale))}</span><span>READ ↗</span></div></div></a></article>`;
+  return `<article class="story"><a class="stretched" href="${url}"><div class="story-image ${image?'':'placeholder'}">${image?imgTag(a.image || a.imagePath || '', a.imageAlt||articleTitle(a), 'thumb', 'loading="lazy"'):'<span>THE MEN’S ARCHIVE</span>'}</div><div class="story-copy"><div class="eyebrow">${esc(a.topic||'')}${a.topic&&a.era?' / ':''}${esc(a.era||'')}</div><h3>${esc(articleTitle(a))}</h3>${a.subtitle?`<p class="story-sub">${esc(a.subtitle)}</p>`:''}<p>${esc(desc(a))}</p><div class="story-foot"><span>${esc(dateLabel(a.publishedAt||a.updatedAt, view.dateLocale))}</span><span>READ ↗</span></div></div></a></article>`;
 }
 
 function relatedSection(a, published, view) {
@@ -321,7 +347,7 @@ function card(a, view) {
   const url = prefixPath(view, `/articles/${a.slug}/`);
   const image = abs(a.image || a.imagePath || '');
   const search = [articleTitle(a),a.subtitle,a.description,articleBody(a),a.topic,a.era,(a.tags||[]).join(' ')].join(' ');
-  return `<article class="story" data-search="${attr(search)}" data-topic="${attr(a.topic||'')}" data-era="${attr(a.era||'')}"><a class="stretched" href="${url}"><div class="story-image ${image?'':'placeholder'}">${image?`<img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" loading="lazy">`:'<span>THE MEN’S ARCHIVE</span>'}</div><div class="story-copy"><div class="eyebrow">${esc(a.topic||'')}${a.topic&&a.era?' / ':''}${esc(a.era||'')}</div><h3>${esc(articleTitle(a))}</h3>${a.subtitle?`<p class="story-sub">${esc(a.subtitle)}</p>`:''}<p>${esc(desc(a))}</p><div class="story-foot"><span>${esc(dateLabel(a.publishedAt||a.updatedAt, view.dateLocale))}</span><span>READ ↗</span></div></div></a></article>`;
+  return `<article class="story" data-search="${attr(search)}" data-topic="${attr(a.topic||'')}" data-era="${attr(a.era||'')}"><a class="stretched" href="${url}"><div class="story-image ${image?'':'placeholder'}">${image?imgTag(a.image || a.imagePath || '', a.imageAlt||articleTitle(a), 'thumb', 'loading="lazy"'):'<span>THE MEN’S ARCHIVE</span>'}</div><div class="story-copy"><div class="eyebrow">${esc(a.topic||'')}${a.topic&&a.era?' / ':''}${esc(a.era||'')}</div><h3>${esc(articleTitle(a))}</h3>${a.subtitle?`<p class="story-sub">${esc(a.subtitle)}</p>`:''}<p>${esc(desc(a))}</p><div class="story-foot"><span>${esc(dateLabel(a.publishedAt||a.updatedAt, view.dateLocale))}</span><span>READ ↗</span></div></div></a></article>`;
 }
 
 function collectionJsonLd({title,description,url,items,view}) {
@@ -384,6 +410,14 @@ async function main() {
   await fs.rm(out,{recursive:true,force:true}); await fs.mkdir(out,{recursive:true});
   for (const name of ['style.css','public.js','admin.html','admin.js','config.js','store.js','document.js','favicon.svg','naver0e0364c32c0cfaff92c88e476ce15ab3.html','92bdcefb8be1ca4ce8242582ec6bbfaa.txt']
 ) await fs.copyFile(path.join(source,name),path.join(out,name));
+  // 事前生成WebPを出力へコピー（images/ はリポジトリ保管、言語間共有）
+  try {
+    const imgDir = path.join(root, 'images');
+    await fs.mkdir(path.join(out, 'images'), { recursive: true });
+    for (const name of await fs.readdir(imgDir)) {
+      if (name.endsWith('.webp')) await fs.copyFile(path.join(imgDir, name), path.join(out, 'images', name));
+    }
+  } catch { /* images/ がなければ従来配信のまま */ }
 
   const topics = Array.isArray(data.topics)&&data.topics.length ? data.topics : [...new Set(published.map(a=>a.topic).filter(Boolean))];
   const eras = Array.isArray(data.eras)&&data.eras.length ? data.eras : [...new Set(published.map(a=>a.era).filter(Boolean))];
@@ -435,7 +469,7 @@ async function main() {
     const linkTargets = new Map(list.map(x => [x.slug, articleTitle(x)]));
     for (const a of list) {
       const canonical = absUrl(view, `/articles/${a.slug}/`);
-      const image = abs(a.image||a.imagePath||'');
+      const image = imgAbs(a.image||a.imagePath||'');
       const publishedAt = iso(a.publishedAt||a.createdAt||a.updatedAt) || new Date().toISOString();
       const updatedAt = iso(a.updatedAt||a.publishedAt||a.createdAt) || publishedAt;
       const titleFull = `${articleTitle(a)} | THE MEN’S ARCHIVE`;
@@ -461,7 +495,7 @@ async function main() {
       const html=replaceAll(articleTemplate,{
         HTML_LANG:attr(view.hreflang),DIR_ATTR:view.lang.dir==='rtl'?' dir="rtl"':'',HREFLANG_LINKS:hreflangLinks(alts, absUrl(sourceView, `/articles/${a.slug}/`)),OG_LOCALE:ogLocaleTags(view, builtViews),
         SKIP_LABEL:esc(view.ui.skipToContent),LOGO_TAGLINE:esc(view.ui.logoTagline),HOME_PATH:prefixPath(view, '/'),ARCHIVE_PATH:prefixPath(view, '/archive/'),LANG_SWITCHER:langSwitcher(alts, view.code, langDefs),BREADCRUMB_LABEL:attr(view.ui.breadcrumbLabel),
-        TITLE:esc(titleFull),DESCRIPTION:attr(description),CANONICAL:attr(canonical),OG_TITLE:attr(articleTitle(a)),OG_IMAGE:image?`<meta property="og:image" content="${attr(image)}"><meta property="og:image:alt" content="${attr(a.imageAlt||articleTitle(a))}">`:'',PUBLISHED_AT:attr(publishedAt),UPDATED_AT:attr(updatedAt),TWITTER_CARD:image?'summary_large_image':'summary',TWITTER_IMAGE:image?`<meta name="twitter:image" content="${attr(image)}">`:'',JSONLD:jsonScript(graph),TITLE_SHORT:esc(articleTitle(a)),BREAD_TOPIC:a.topic?`<span>›</span><a href="${prefixPath(view, `/topics/${slugify(a.topic)}/`)}">${esc(a.topic)}</a>`:'',ARTICLE_META:esc([a.topic,a.era,a.region].filter(Boolean).join(' / ')),SUBTITLE:a.subtitle?`<p class="article-subtitle">${esc(a.subtitle)}</p>`:'',HERO_IMAGE:image?`<figure class="article-figure"><img src="${attr(image)}" alt="${attr(a.imageAlt||articleTitle(a))}" fetchpriority="high">${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`:'',ARTICLE_BODY:renderTextBody(articleBody(a),linkTargets,view),REFERENCES:a.references?`<section class="article-references"><h2>${esc(view.ui.article.referencesHeading)}</h2><pre>${esc(a.references)}</pre></section>`:'',RELATED_ARCHIVES:relatedSection(a,list,view),PUBLISHED_CAPTION:esc(view.ui.article.publishedLabel),UPDATED_CAPTION:esc(view.ui.article.updatedLabel),PUBLISHED_LABEL:esc(dateLabel(publishedAt, view.dateLocale)),UPDATED_LABEL:esc(dateLabel(updatedAt, view.dateLocale))
+        TITLE:esc(titleFull),DESCRIPTION:attr(description),CANONICAL:attr(canonical),OG_TITLE:attr(articleTitle(a)),OG_IMAGE:image?`<meta property="og:image" content="${attr(image)}"><meta property="og:image:alt" content="${attr(a.imageAlt||articleTitle(a))}">`:'',PUBLISHED_AT:attr(publishedAt),UPDATED_AT:attr(updatedAt),TWITTER_CARD:image?'summary_large_image':'summary',TWITTER_IMAGE:image?`<meta name="twitter:image" content="${attr(image)}">`:'',JSONLD:jsonScript(graph),TITLE_SHORT:esc(articleTitle(a)),BREAD_TOPIC:a.topic?`<span>›</span><a href="${prefixPath(view, `/topics/${slugify(a.topic)}/`)}">${esc(a.topic)}</a>`:'',ARTICLE_META:esc([a.topic,a.era,a.region].filter(Boolean).join(' / ')),SUBTITLE:a.subtitle?`<p class="article-subtitle">${esc(a.subtitle)}</p>`:'',HERO_IMAGE:image?`<figure class="article-figure">${imgTag(a.image||a.imagePath||'', a.imageAlt||articleTitle(a), 'large', 'fetchpriority="high"')}${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`:'',ARTICLE_BODY:renderTextBody(articleBody(a),linkTargets,view),REFERENCES:a.references?`<section class="article-references"><h2>${esc(view.ui.article.referencesHeading)}</h2><pre>${esc(a.references)}</pre></section>`:'',RELATED_ARCHIVES:relatedSection(a,list,view),PUBLISHED_CAPTION:esc(view.ui.article.publishedLabel),UPDATED_CAPTION:esc(view.ui.article.updatedLabel),PUBLISHED_LABEL:esc(dateLabel(publishedAt, view.dateLocale)),UPDATED_LABEL:esc(dateLabel(updatedAt, view.dateLocale))
       });
       await write(path.join(...(view.prefix ? [view.prefix] : []), 'articles', a.slug, 'index.html'), html);
     }
@@ -530,7 +564,7 @@ async function main() {
   const llms=`# THE MEN’S ARCHIVE\n\nIndependent Japanese editorial archive about men's fashion, history, music, culture, design, craft and vintage.\n\n## Primary resources\n- Home: ${SITE_URL}/\n- Archive: ${SITE_URL}/archive/\n- Sitemap: ${SITE_URL}/sitemap.xml\n- RSS: ${SITE_URL}/rss.xml\n- JSON Feed: ${SITE_URL}/feed.json\n\n## Published articles\n${published.map(a=>`- [${articleTitle(a)}](${SITE_URL}/articles/${a.slug}/): ${desc(a)}`).join('\n')}\n`;
   await write('llms.txt',llms);
   await write('404.html','<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | THE MEN’S ARCHIVE</title><style>body{font-family:system-ui;padding:10vw;background:#f4f2ec;color:#151515}a{color:inherit}</style><h1>404</h1><p>ページが見つかりません。</p><p><a href="/">THE MEN’S ARCHIVEへ戻る</a></p>');
-  await write('_headers',`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n\n/admin.html\n  X-Robots-Tag: noindex, nofollow, noarchive\n`);
+  await write('_headers',`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/admin.html\n  X-Robots-Tag: noindex, nofollow, noarchive\n`);
   console.log(`Built ${published.length} published articles into ${out}`);
   for (const ctx of contexts) if (!ctx.view.isSource) console.log(`  [i18n] ${ctx.view.code}: ${ctx.articles.length} published translations generated under /${ctx.view.prefix}/`);
   for (const w of warnings) console.warn(w);

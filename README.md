@@ -80,4 +80,6 @@ This fixture includes one published and one draft article. The draft must never 
 
 <!-- rebuild: comme-des-garcons hero image 2026-12-17 -->
 
+- 2026-12-20: 画像配信最適化 — 公開画像を事前生成WebP（images/、large/thumb）でCloudflare Pagesから配信し、Supabase egressを公開アクセスから切り離した。原本はSupabaseに保持。未生成画像は従来URLへフォールバック。新規記事公開前に `python3 tools/optimize-images.py` を実行し、生成物と `images/image-manifest.json` をコミットする。
+
 <!-- rebuild: yohji-yamamoto hero image 2026-12-18 -->
