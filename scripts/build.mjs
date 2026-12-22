@@ -113,6 +113,111 @@ const JA_UI = {
   }
 };
 
+
+// ---------------------------------------------------------------------------
+// 運営主体・ブランド基盤（2026-12-22 テツヤ正式決定）
+// 運営主体は株式会社かたおか。THE MEN'S ARCHIVEは独立した専門文化メディア
+// として、世界のメンズファッション・服飾史・文化の研究・記録・発信を行う。
+// WABISUKEの商品宣伝や経営情報は掲載しない。住所は京都市までとし、
+// 詳細住所・電話番号は公開しない。sameAsは公式確認済みInstagramのみ。
+// ---------------------------------------------------------------------------
+const OFFICIAL_INSTAGRAM = 'https://www.instagram.com/themensarchive.jp/';
+const ABOUT_CONTENT = {
+  ja: {
+    title: 'About | THE MEN’S ARCHIVE',
+    heading: 'THE MEN’S ARCHIVEについて',
+    description: 'THE MEN’S ARCHIVEは、京都の株式会社かたおかが運営する、世界のメンズファッションの歴史と文化を記録する独立した文化アーカイブです。',
+    slogan: '服を読む。時代を知る。',
+    footerOperator: '運営：株式会社かたおか（京都）',
+    sections: [
+      ['THE MEN’S ARCHIVEとは', 'THE MEN’S ARCHIVEは、京都の株式会社かたおかが運営する、世界のメンズファッションの歴史と文化を記録する独立した文化アーカイブです。公式サイトは themensarchive.com、公式Instagramは @themensarchive.jp です。'],
+      ['活動目的', '王室のドレスコードから仕立て、音楽、ヴィンテージ、モード、ストリートまで。服を通じて、時代と場所の価値観を読み解き、記録し、次へ受け継ぐこと。標語は「服を読む。時代を知る。」です。'],
+      ['編集方針', '歴史・文化・音楽・技術を横断して記事を編み、出典を示し、事実と解釈を分けて書きます。日本語を正本とし、英語・フランス語・イタリア語・韓国語へ翻訳して世界へ届けます。'],
+      ['沿革', '2026年9月27日に最初の記事を公開し、制作を開始しました。同年10月13日に公式ドメイン themensarchive.com を登録し、公式Instagramを開始しました。以後、5言語で記事を公開しています。'],
+      ['運営', '株式会社かたおか（京都市）']
+    ]
+  },
+  en: {
+    title: 'About | THE MEN’S ARCHIVE',
+    heading: 'About THE MEN’S ARCHIVE',
+    description: 'THE MEN’S ARCHIVE is an independent cultural archive of men’s fashion history and culture, operated by Kataoka Co., Ltd. in Kyoto, Japan.',
+    slogan: 'Read the clothes. Know the era.',
+    footerOperator: 'Operated by Kataoka Co., Ltd., Kyoto',
+    sections: [
+      ['What THE MEN’S ARCHIVE is', 'THE MEN’S ARCHIVE is an independent cultural archive of men’s fashion history and culture, operated by Kataoka Co., Ltd. in Kyoto, Japan. Official website: themensarchive.com. Official Instagram: @themensarchive.jp.'],
+      ['Purpose', 'From royal dress codes to tailoring, music, vintage, designer fashion and street culture: to read the values of each era and place through clothing, record them, and pass them on. Our motto is “Read the clothes. Know the era.”'],
+      ['Editorial policy', 'We write across history, culture, music and craft, cite our sources, and distinguish fact from interpretation. Japanese is the master text; articles are translated into English, French, Italian and Korean for readers worldwide.'],
+      ['History', 'The first article was published on 27 September 2026. The official domain themensarchive.com was registered and the official Instagram account launched on 13 October 2026. Articles are now published in five languages.'],
+      ['Operator', 'Kataoka Co., Ltd., Kyoto, Japan']
+    ]
+  },
+  fr: {
+    title: 'À propos | THE MEN’S ARCHIVE',
+    heading: 'À propos de THE MEN’S ARCHIVE',
+    description: 'THE MEN’S ARCHIVE est une archive culturelle indépendante de l’histoire et de la culture de la mode masculine, exploitée par Kataoka Co., Ltd. à Kyoto, au Japon.',
+    slogan: 'Lire le vêtement. Connaître l’époque.',
+    footerOperator: 'Exploité par Kataoka Co., Ltd., Kyoto',
+    sections: [
+      ['Présentation', 'THE MEN’S ARCHIVE est une archive culturelle indépendante de l’histoire et de la culture de la mode masculine, exploitée par Kataoka Co., Ltd. à Kyoto, au Japon. Site officiel : themensarchive.com. Instagram officiel : @themensarchive.jp.'],
+      ['Objet', 'Des codes vestimentaires royaux à la coupe, à la musique, au vintage, à la mode et à la culture street : lire, à travers le vêtement, les valeurs de chaque époque et de chaque lieu, les enregistrer et les transmettre. Notre devise : « Lire le vêtement. Connaître l’époque. »'],
+      ['Politique éditoriale', 'Nous écrivons à la croisée de l’histoire, de la culture, de la musique et des savoir-faire, en citant nos sources et en distinguant les faits de l’interprétation. Le japonais est le texte de référence ; les articles sont traduits en anglais, français, italien et coréen.'],
+      ['Historique', 'Le premier article a été publié le 27 septembre 2026. Le domaine officiel themensarchive.com a été enregistré et le compte Instagram officiel lancé le 13 octobre 2026. Les articles paraissent désormais en cinq langues.'],
+      ['Exploitant', 'Kataoka Co., Ltd., Kyoto, Japon']
+    ]
+  },
+  it: {
+    title: 'Chi siamo | THE MEN’S ARCHIVE',
+    heading: 'Chi è THE MEN’S ARCHIVE',
+    description: 'THE MEN’S ARCHIVE è un archivio culturale indipendente di storia e cultura della moda maschile, gestito da Kataoka Co., Ltd. a Kyoto, in Giappone.',
+    slogan: 'Leggere gli abiti. Conoscere l’epoca.',
+    footerOperator: 'Gestito da Kataoka Co., Ltd., Kyoto',
+    sections: [
+      ['Presentazione', 'THE MEN’S ARCHIVE è un archivio culturale indipendente di storia e cultura della moda maschile, gestito da Kataoka Co., Ltd. a Kyoto, in Giappone. Sito ufficiale: themensarchive.com. Instagram ufficiale: @themensarchive.jp.'],
+      ['Scopo', 'Dai codici di abbigliamento reali alla sartoria, alla musica, al vintage, alla moda e alla cultura street: leggere attraverso gli abiti i valori di ogni epoca e luogo, registrarli e trasmetterli. Il nostro motto: «Leggere gli abiti. Conoscere l’epoca.»'],
+      ['Linea editoriale', 'Scriviamo all’incrocio di storia, cultura, musica e artigianato, citando le fonti e distinguendo i fatti dall’interpretazione. Il giapponese è il testo principale; gli articoli sono tradotti in inglese, francese, italiano e coreano.'],
+      ['Storia', 'Il primo articolo è stato pubblicato il 27 settembre 2026. Il dominio ufficiale themensarchive.com è stato registrato e l’account Instagram ufficiale lanciato il 13 ottobre 2026. Gli articoli sono ora pubblicati in cinque lingue.'],
+      ['Gestore', 'Kataoka Co., Ltd., Kyoto, Giappone']
+    ]
+  },
+  ko: {
+    title: '소개 | THE MEN’S ARCHIVE',
+    heading: 'THE MEN’S ARCHIVE 소개',
+    description: 'THE MEN’S ARCHIVE는 일본 교토의 가타오카 주식회사(Kataoka Co., Ltd.)가 운영하는, 세계 남성 패션의 역사와 문화를 기록하는 독립 문화 아카이브입니다.',
+    slogan: '옷을 읽는다. 시대를 안다.',
+    footerOperator: '운영: 가타오카 주식회사(교토)',
+    sections: [
+      ['THE MEN’S ARCHIVE란', 'THE MEN’S ARCHIVE는 일본 교토의 가타오카 주식회사(Kataoka Co., Ltd.)가 운영하는, 세계 남성 패션의 역사와 문화를 기록하는 독립 문화 아카이브입니다. 공식 사이트는 themensarchive.com, 공식 인스타그램은 @themensarchive.jp 입니다.'],
+      ['활동 목적', '왕실의 드레스 코드부터 테일러링, 음악, 빈티지, 패션, 스트리트 문화까지. 옷을 통해 시대와 장소의 가치관을 읽고 기록하여 다음 세대로 전하는 것입니다. 표어는 「옷을 읽는다. 시대를 안다.」입니다.'],
+      ['편집 방침', '역사·문화·음악·기술을 넘나들며 기사를 쓰고, 출처를 밝히며, 사실과 해석을 구분합니다. 일본어를 원본으로 하여 영어·프랑스어·이탈리아어·한국어로 번역해 세계에 전합니다.'],
+      ['연혁', '2026년 9월 27일에 첫 기사를 공개하며 제작을 시작했습니다. 같은 해 10월 13일에 공식 도메인 themensarchive.com을 등록하고 공식 인스타그램을 시작했습니다. 이후 5개 언어로 기사를 발행하고 있습니다.'],
+      ['운영', '가타오카 주식회사(Kataoka Co., Ltd.), 일본 교토시']
+    ]
+  }
+};
+const aboutContentOf = view => ABOUT_CONTENT[view.code] || ABOUT_CONTENT.ja;
+// Organization / WebSite ノード（全ページ共通・@id は現行維持）。
+// 運営主体・発行主体・公式URL・公式SNSを統一し、主体識別を強める。
+function organizationNode(view) {
+  const c = aboutContentOf(view);
+  return {
+    '@type': 'Organization', '@id': SITE_URL + '/#organization',
+    name: 'THE MEN’S ARCHIVE', alternateName: ['メンズアーカイブ'],
+    legalName: '株式会社かたおか', url: SITE_URL + '/',
+    description: c.description, slogan: c.slogan,
+    address: { '@type': 'PostalAddress', addressLocality: '京都市', addressCountry: 'JP' },
+    sameAs: [OFFICIAL_INSTAGRAM]
+  };
+}
+function websiteNode(view) {
+  const c = aboutContentOf(view);
+  return {
+    '@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL + '/',
+    name: 'THE MEN’S ARCHIVE', alternateName: ['メンズアーカイブ'],
+    description: c.description, inLanguage: view.hreflang,
+    publisher: { '@id': SITE_URL + '/#organization' }
+  };
+}
+
 const warnings = [];
 async function readJsonIfExists(p) {
   try { return JSON.parse(await fs.readFile(p, 'utf8')); } catch { return null; }
@@ -353,6 +458,8 @@ function card(a, view) {
 function collectionJsonLd({title,description,url,items,view}) {
   return jsonScript({
     '@context':'https://schema.org','@graph':[
+      organizationNode(view),
+      websiteNode(view),
       {'@type':'CollectionPage','@id':url+'#page',url,name:title,description,inLanguage:view.hreflang,isPartOf:{'@id':SITE_URL+'/#website'}},
       {'@type':'ItemList',itemListElement:items.map((a,i)=>({'@type':'ListItem',position:i+1,url:absUrl(view, `/articles/${a.slug}/`),name:articleTitle(a)}))}
     ]
@@ -429,6 +536,7 @@ async function main() {
   const homeTemplate = homeTemplateRaw.replace('src="/public.js"', `src="/public.js?v=${publicJsVersion}"`);
   const articleTemplate = await readText('article.template.html');
   const collectionTemplate = await readText('collection.template.html');
+  const aboutTemplate = await readText('about.template.html');
   const sitemapUrls = new Map(); // langCode -> [{loc,lastmod}]
 
   // ---- ホーム ----
@@ -440,8 +548,8 @@ async function main() {
     const homeUrl = absUrl(view, '/');
     const alts = alternatesFor(() => '/');
     const homeGraph = {'@context':'https://schema.org','@graph':[
-      {'@type':'Organization','@id':SITE_URL+'/#organization',name:'THE MEN’S ARCHIVE',url:SITE_URL+'/'},
-      {'@type':'WebSite','@id':SITE_URL+'/#website',url:SITE_URL+'/',name:'THE MEN’S ARCHIVE',inLanguage:view.hreflang,publisher:{'@id':SITE_URL+'/#organization'}},
+      organizationNode(view),
+      websiteNode(view),
       {'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:homeTitle,description:homeDescription,isPartOf:{'@id':SITE_URL+'/#website'},inLanguage:view.hreflang},
       {'@type':'ItemList',itemListElement:list.slice(0,12).map((a,i)=>({'@type':'ListItem',position:i+1,url:absUrl(view, `/articles/${a.slug}/`),name:articleTitle(a)}))}
     ]};
@@ -449,7 +557,7 @@ async function main() {
     const nav = topics.slice(0,7).map(t=>`<a href="${prefixPath(view, `/topics/${slugify(t)}/`)}">${esc(t)}<span>${list.filter(a=>a.topic===t).length} articles</span></a>`).join('');
     const home = replaceAll(homeTemplate,{
       HTML_LANG:attr(view.hreflang),DIR_ATTR:view.lang.dir==='rtl'?' dir="rtl"':'',HREFLANG_LINKS:hreflangLinks(alts, absUrl(sourceView, '/')),OG_LOCALE:ogLocaleTags(view, builtViews),
-      SKIP_LABEL:esc(view.ui.skipToContent),LOGO_TAGLINE:esc(view.ui.logoTagline),HOME_PATH:prefixPath(view, '/'),ARCHIVE_PATH:prefixPath(view, '/archive/'),LANG_SWITCHER:langSwitcher(alts, view.code, langDefs),
+      SKIP_LABEL:esc(view.ui.skipToContent),LOGO_TAGLINE:esc(view.ui.logoTagline),HOME_PATH:prefixPath(view, '/'),ARCHIVE_PATH:prefixPath(view, '/archive/'),ABOUT_PATH:prefixPath(view, '/about/'),FOOTER_OPERATOR:esc(aboutContentOf(view).footerOperator),LANG_SWITCHER:langSwitcher(alts, view.code, langDefs),
       SEARCH_PLACEHOLDER:attr(view.ui.searchPlaceholder),SEARCH_ARIA:attr(view.ui.searchAriaLabel),
       EXPLORE_HEADING:esc(view.ui.home.exploreHeading),EXPLORE_INTRO:esc(view.ui.home.exploreIntro),LATEST_HEADING:esc(view.ui.home.latestHeading),FILTER_EMPTY:esc(view.ui.home.filterEmpty),
       VISION_HEADING:view.ui.home.visionHeading,VISION_TEXT_1:esc(view.ui.home.visionText1),VISION_TEXT_2:esc(view.ui.home.visionText2),
@@ -485,8 +593,8 @@ async function main() {
         {'@type':'ListItem',position:a.topic?4:3,name:articleTitle(a),item:canonical}
       ]};
       const graph={'@context':'https://schema.org','@graph':[
-        {'@type':'Organization','@id':SITE_URL+'/#organization',name:'THE MEN’S ARCHIVE',url:SITE_URL+'/'},
-        {'@type':'WebSite','@id':SITE_URL+'/#website',url:SITE_URL+'/',name:'THE MEN’S ARCHIVE',inLanguage:view.hreflang,publisher:{'@id':SITE_URL+'/#organization'}},
+        organizationNode(view),
+        websiteNode(view),
         {'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:titleFull,description,isPartOf:{'@id':SITE_URL+'/#website'},breadcrumb:{'@id':canonical+'#breadcrumb'},inLanguage:view.hreflang,datePublished:publishedAt,dateModified:updatedAt,mainEntity:{'@id':canonical+'#article'}},
         {...blog}, {...crumbs,'@id':canonical+'#breadcrumb'}
       ]};
@@ -494,7 +602,7 @@ async function main() {
       const caption = a.imageCaption || a.imageAlt;
       const html=replaceAll(articleTemplate,{
         HTML_LANG:attr(view.hreflang),DIR_ATTR:view.lang.dir==='rtl'?' dir="rtl"':'',HREFLANG_LINKS:hreflangLinks(alts, absUrl(sourceView, `/articles/${a.slug}/`)),OG_LOCALE:ogLocaleTags(view, builtViews),
-        SKIP_LABEL:esc(view.ui.skipToContent),LOGO_TAGLINE:esc(view.ui.logoTagline),HOME_PATH:prefixPath(view, '/'),ARCHIVE_PATH:prefixPath(view, '/archive/'),LANG_SWITCHER:langSwitcher(alts, view.code, langDefs),BREADCRUMB_LABEL:attr(view.ui.breadcrumbLabel),
+        SKIP_LABEL:esc(view.ui.skipToContent),LOGO_TAGLINE:esc(view.ui.logoTagline),HOME_PATH:prefixPath(view, '/'),ARCHIVE_PATH:prefixPath(view, '/archive/'),ABOUT_PATH:prefixPath(view, '/about/'),FOOTER_OPERATOR:esc(aboutContentOf(view).footerOperator),LANG_SWITCHER:langSwitcher(alts, view.code, langDefs),BREADCRUMB_LABEL:attr(view.ui.breadcrumbLabel),
         TITLE:esc(titleFull),DESCRIPTION:attr(description),CANONICAL:attr(canonical),OG_TITLE:attr(articleTitle(a)),OG_IMAGE:image?`<meta property="og:image" content="${attr(image)}"><meta property="og:image:alt" content="${attr(a.imageAlt||articleTitle(a))}">`:'',PUBLISHED_AT:attr(publishedAt),UPDATED_AT:attr(updatedAt),TWITTER_CARD:image?'summary_large_image':'summary',TWITTER_IMAGE:image?`<meta name="twitter:image" content="${attr(image)}">`:'',JSONLD:jsonScript(graph),TITLE_SHORT:esc(articleTitle(a)),BREAD_TOPIC:a.topic?`<span>›</span><a href="${prefixPath(view, `/topics/${slugify(a.topic)}/`)}">${esc(a.topic)}</a>`:'',ARTICLE_META:esc([a.topic,a.era,a.region].filter(Boolean).join(' / ')),SUBTITLE:a.subtitle?`<p class="article-subtitle">${esc(a.subtitle)}</p>`:'',HERO_IMAGE:image?`<figure class="article-figure">${imgTag(a.image||a.imagePath||'', a.imageAlt||articleTitle(a), 'large', 'fetchpriority="high"')}${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`:'',ARTICLE_BODY:renderTextBody(articleBody(a),linkTargets,view),REFERENCES:a.references?`<section class="article-references"><h2>${esc(view.ui.article.referencesHeading)}</h2><pre>${esc(a.references)}</pre></section>`:'',RELATED_ARCHIVES:relatedSection(a,list,view),PUBLISHED_CAPTION:esc(view.ui.article.publishedLabel),UPDATED_CAPTION:esc(view.ui.article.updatedLabel),PUBLISHED_LABEL:esc(dateLabel(publishedAt, view.dateLocale)),UPDATED_LABEL:esc(dateLabel(updatedAt, view.dateLocale))
       });
       await write(path.join(...(view.prefix ? [view.prefix] : []), 'articles', a.slug, 'index.html'), html);
@@ -522,7 +630,7 @@ async function main() {
         const alts = perLang.filter(q => pageCounts.get(q.ctx.view.code) >= page).map(q => ({ code: q.ctx.view.code, hreflang: q.ctx.view.hreflang, url: absUrl(q.ctx.view, `/${relPath}/`) }));
         const html = replaceAll(collectionTemplate, {
           HTML_LANG: attr(view.hreflang), DIR_ATTR: view.lang.dir === 'rtl' ? ' dir="rtl"' : '', HREFLANG_LINKS: hreflangLinks(alts, absUrl(sourceView, `/${relPath}/`)), OG_LOCALE: ogLocaleTags(view, builtViews),
-          SKIP_LABEL: esc(view.ui.skipToContent), LOGO_TAGLINE: esc(view.ui.logoTagline), HOME_PATH: prefixPath(view, '/'), ARCHIVE_PATH: prefixPath(view, '/archive/'), LANG_SWITCHER: langSwitcher(alts, view.code, langDefs), BREADCRUMB_LABEL: attr(view.ui.breadcrumbLabel),
+          SKIP_LABEL: esc(view.ui.skipToContent), LOGO_TAGLINE: esc(view.ui.logoTagline), HOME_PATH: prefixPath(view, '/'), ARCHIVE_PATH: prefixPath(view, '/archive/'), ABOUT_PATH: prefixPath(view, '/about/'), FOOTER_OPERATOR: esc(aboutContentOf(view).footerOperator), LANG_SWITCHER: langSwitcher(alts, view.code, langDefs), BREADCRUMB_LABEL: attr(view.ui.breadcrumbLabel),
           TITLE: esc(pageTitle), DESCRIPTION: attr(p.description), CANONICAL: attr(url), JSONLD: collectionJsonLd({ title: pageTitle, description: p.description, url, items: slice, view }),
           BREADCRUMB: p.breadcrumb, EYEBROW: esc(p.eyebrow), HEADING: esc(p.heading), INTRO: esc(p.intro), ARTICLE_CARDS: slice.map(a => card(a, view)).join('') || `<p class="empty">${esc(view.ui.collection.empty)}</p>`, PAGINATION: pagination
         });
@@ -531,12 +639,42 @@ async function main() {
     }
   }
 
+
+  // ---- About／運営者情報ページ（2026-12-22 運営主体正式決定） ----
+  for (const ctx of contexts) {
+    const view = ctx.view;
+    const c = aboutContentOf(view);
+    const url = absUrl(view, '/about/');
+    const alts = alternatesFor(() => '/about/');
+    const graph = {'@context':'https://schema.org','@graph':[
+      organizationNode(view),
+      websiteNode(view),
+      {'@type':'AboutPage','@id':url+'#webpage',url,name:c.title,description:c.description,isPartOf:{'@id':SITE_URL+'/#website'},inLanguage:view.hreflang,about:{'@id':SITE_URL+'/#organization'},breadcrumb:{'@id':url+'#breadcrumb'}},
+      {'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[
+        {'@type':'ListItem',position:1,name:'HOME',item:absUrl(view, '/')},
+        {'@type':'ListItem',position:2,name:'ABOUT',item:url}
+      ]}
+    ]};
+    const body = c.sections.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('\n');
+    const html = replaceAll(aboutTemplate, {
+      HTML_LANG: attr(view.hreflang), DIR_ATTR: view.lang.dir === 'rtl' ? ' dir="rtl"' : '',
+      HREFLANG_LINKS: hreflangLinks(alts, absUrl(sourceView, '/about/')), OG_LOCALE: ogLocaleTags(view, builtViews),
+      SKIP_LABEL: esc(view.ui.skipToContent), LOGO_TAGLINE: esc(view.ui.logoTagline),
+      HOME_PATH: prefixPath(view, '/'), ARCHIVE_PATH: prefixPath(view, '/archive/'),
+      ABOUT_PATH: prefixPath(view, '/about/'), FOOTER_OPERATOR: esc(c.footerOperator),
+      LANG_SWITCHER: langSwitcher(alts, view.code, langDefs), BREADCRUMB_LABEL: attr(view.ui.breadcrumbLabel),
+      TITLE: esc(c.title), DESCRIPTION: attr(c.description), CANONICAL: attr(url),
+      JSONLD: jsonScript(graph), HEADING: esc(c.heading), ABOUT_BODY: body
+    });
+    await write(path.join(...(view.prefix ? [view.prefix] : []), 'about', 'index.html'), html);
+  }
+
   // ---- サイトマップ ----
   for (const ctx of contexts) {
     const view = ctx.view;
     const list = ctx.articles;
     const urls = [
-      { loc: absUrl(view, '/'), lastmod: '' }, { loc: absUrl(view, '/archive/'), lastmod: '' },
+      { loc: absUrl(view, '/'), lastmod: '' }, { loc: absUrl(view, '/archive/'), lastmod: '' }, { loc: absUrl(view, '/about/'), lastmod: '' },
       ...topics.map(t => ({ loc: absUrl(view, `/topics/${slugify(t)}/`), lastmod: '' })),
       ...eras.map(e => ({ loc: absUrl(view, `/eras/${slugify(e)}/`), lastmod: '' })),
       ...list.map(a => ({ loc: absUrl(view, `/articles/${a.slug}/`), lastmod: iso(a.updatedAt || a.publishedAt) }))
@@ -561,7 +699,7 @@ async function main() {
   await write('rss.xml',rss);
   const feed={version:'https://jsonfeed.org/version/1.1',title:'THE MEN’S ARCHIVE',home_page_url:SITE_URL+'/',feed_url:SITE_URL+'/feed.json',language:'ja',items:published.slice(0,100).map(a=>({id:`${SITE_URL}/articles/${a.slug}/`,url:`${SITE_URL}/articles/${a.slug}/`,title:articleTitle(a),summary:desc(a),date_published:iso(a.publishedAt||a.updatedAt),date_modified:iso(a.updatedAt||a.publishedAt),tags:Array.isArray(a.tags)?a.tags:[]}))};
   await write('feed.json',JSON.stringify(feed,null,2));
-  const llms=`# THE MEN’S ARCHIVE\n\nIndependent Japanese editorial archive about men's fashion, history, music, culture, design, craft and vintage.\n\n## Primary resources\n- Home: ${SITE_URL}/\n- Archive: ${SITE_URL}/archive/\n- Sitemap: ${SITE_URL}/sitemap.xml\n- RSS: ${SITE_URL}/rss.xml\n- JSON Feed: ${SITE_URL}/feed.json\n\n## Published articles\n${published.map(a=>`- [${articleTitle(a)}](${SITE_URL}/articles/${a.slug}/): ${desc(a)}`).join('\n')}\n`;
+  const llms=`# THE MEN’S ARCHIVE\n\nTHE MEN’S ARCHIVE is an independent cultural archive of men's fashion history and culture, operated by Kataoka Co., Ltd. (株式会社かたおか) in Kyoto, Japan. Official website: ${SITE_URL}/ Official Instagram: @themensarchive.jp (${OFFICIAL_INSTAGRAM}).\n\n## Primary resources\n- Home: ${SITE_URL}/\n- About / Operator: ${SITE_URL}/about/\n- Archive: ${SITE_URL}/archive/\n- Sitemap: ${SITE_URL}/sitemap.xml\n- RSS: ${SITE_URL}/rss.xml\n- JSON Feed: ${SITE_URL}/feed.json\n\n## Published articles\n${published.map(a=>`- [${articleTitle(a)}](${SITE_URL}/articles/${a.slug}/): ${desc(a)}`).join('\n')}\n`;
   await write('llms.txt',llms);
   await write('404.html','<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | THE MEN’S ARCHIVE</title><style>body{font-family:system-ui;padding:10vw;background:#f4f2ec;color:#151515}a{color:inherit}</style><h1>404</h1><p>ページが見つかりません。</p><p><a href="/">THE MEN’S ARCHIVEへ戻る</a></p>');
   await write('_headers',`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/admin.html\n  X-Robots-Tag: noindex, nofollow, noarchive\n`);

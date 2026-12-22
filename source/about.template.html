@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}"{{DIR_ATTR}}>
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-913Q29HETE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-913Q29HETE');
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="{{CANONICAL}}">{{HREFLANG_LINKS}}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="THE MEN’S ARCHIVE">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">{{OG_LOCALE}}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  {{JSONLD}}
+</head>
+<body>
+<a class="skip" href="#main">{{SKIP_LABEL}}</a>
+<header class="mast"><div class="wrap mast-top"><a class="logo" href="{{HOME_PATH}}">THE MEN’S ARCHIVE<span>{{LOGO_TAGLINE}}</span></a><div></div><div class="top-links"><a href="{{ARCHIVE_PATH}}">ARCHIVE</a><a href="{{HOME_PATH}}">HOME</a>{{LANG_SWITCHER}}</div></div></header>
+<main id="main">
+  <article class="static-article">
+    <div class="wrap article-wrap">
+      <nav class="breadcrumb" aria-label="{{BREADCRUMB_LABEL}}"><a href="{{HOME_PATH}}">HOME</a><span>›</span><span aria-current="page">ABOUT</span></nav>
+      <header class="article-header"><p class="eyebrow">ABOUT / OPERATOR</p><h1>{{HEADING}}</h1></header>
+      <div class="article-content">{{ABOUT_BODY}}</div>
+    </div>
+  </article>
+</main>
+<footer><div class="wrap footer-grid"><div><strong>THE MEN’S ARCHIVE</strong><p>FASHION / HISTORY / MUSIC / CULTURE</p><p>{{FOOTER_OPERATOR}}</p></div><div><a href="{{ABOUT_PATH}}">ABOUT</a> / <span>© THE MEN’S ARCHIVE</span></div></div></footer>
+</body></html>
