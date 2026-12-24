@@ -635,5 +635,44 @@
     "source_hash": "sha256:0bc6afc47d215a89bdd71342d1b5c105d321e3a6ad72ea0df9ec5ca682198d3d",
     "current_source_hash": "sha256:0bc6afc47d215a89bdd71342d1b5c105d321e3a6ad72ea0df9ec5ca682198d3d",
     "updated_at": "2026-12-21T03:42:42.854Z"
+  },
+  "vintage-sweatshirt-history-complete-guide": {
+    "article_id": "58ab48c4-58cc-4778-8637-9caf156f9ee1",
+    "slug": "vintage-sweatshirt-history-complete-guide",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC session",
+    "quality_checked_at": "2026-12-21T23:58:04.000Z",
+    "published_at": "2026-12-24T00:38:47.919Z",
+    "source_hash": "sha256:6196b900fc338e4f241836bd5f0831f0118f0788459b7a3195f65b7353bb3174",
+    "current_source_hash": "sha256:6196b900fc338e4f241836bd5f0831f0118f0788459b7a3195f65b7353bb3174",
+    "updated_at": "2026-12-24T00:38:47.919Z"
+  },
+  "patagonia-outdoor-wear-philosophy": {
+    "article_id": "b994648e-7506-4a0c-8959-e6621e40ecc0",
+    "slug": "patagonia-outdoor-wear-philosophy",
+    "status": "published",
+    "current_version": 2,
+    "published_version": 2,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC session",
+    "quality_checked_at": "2026-12-22T23:52:18.000Z",
+    "published_at": "2026-12-24T00:38:47.919Z",
+    "source_hash": "sha256:578e2f6f4c06a342457c02a1bf6aec3f40c6533db22d9f1bac28947363a81180",
+    "current_source_hash": "sha256:578e2f6f4c06a342457c02a1bf6aec3f40c6533db22d9f1bac28947363a81180",
+    "updated_at": "2026-12-24T00:38:47.919Z"
+  },
+  "the-north-face-history-from-mountains-to-streets": {
+    "article_id": "4f8ab2e5-7f94-4f72-b74c-0d1ce9379a03",
+    "slug": "the-north-face-history-from-mountains-to-streets",
+    "status": "published",
+    "current_version": 3,
+    "published_version": 3,
+    "quality_checked_by": "Muse Spark 1.3 (semantic QC)",
+    "quality_checked_at": "2026-12-23T23:58:44.482176Z",
+    "published_at": "2026-12-24T00:38:47.919Z",
+    "source_hash": "sha256:e32651f0a34a4b8cc0327243a7b8bde54e32fb7c187b8751bcb15cba20a87ad3",
+    "current_source_hash": "sha256:e32651f0a34a4b8cc0327243a7b8bde54e32fb7c187b8751bcb15cba20a87ad3",
+    "updated_at": "2026-12-24T00:38:47.919Z"
   }
 }
