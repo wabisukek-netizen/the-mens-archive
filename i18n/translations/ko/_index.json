@@ -674,5 +674,18 @@
     "source_hash": "sha256:e32651f0a34a4b8cc0327243a7b8bde54e32fb7c187b8751bcb15cba20a87ad3",
     "current_source_hash": "sha256:e32651f0a34a4b8cc0327243a7b8bde54e32fb7c187b8751bcb15cba20a87ad3",
     "updated_at": "2026-12-24T00:38:47.919Z"
+  },
+  "new-balance-history-functional-beauty-and-fashion": {
+    "article_id": "b03c4fed-c8ff-4548-a386-46ba0d05e8fc",
+    "slug": "new-balance-history-functional-beauty-and-fashion",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC 2026-12-25 (7 viewpoints pass, mechanical QC pass; see automation/qc-records/new-balance-history-functional-beauty-and-fashion.ko.md)",
+    "quality_checked_at": "2026-12-24T23:51:19.000Z",
+    "published_at": "2026-12-25T00:25:40.985Z",
+    "source_hash": "sha256:f0eee86a0fc8ada13d94aa4e9a6e591905199a1ba92a015fe6ce574c8e56743e",
+    "current_source_hash": "sha256:f0eee86a0fc8ada13d94aa4e9a6e591905199a1ba92a015fe6ce574c8e56743e",
+    "updated_at": "2026-12-25T00:25:40.985Z"
   }
 }
