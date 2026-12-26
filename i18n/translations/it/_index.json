@@ -687,5 +687,18 @@
     "source_hash": "sha256:f0eee86a0fc8ada13d94aa4e9a6e591905199a1ba92a015fe6ce574c8e56743e",
     "current_source_hash": "sha256:f0eee86a0fc8ada13d94aa4e9a6e591905199a1ba92a015fe6ce574c8e56743e",
     "updated_at": "2026-12-25T00:25:40.985Z"
+  },
+  "nike-air-jordan-sports-and-cultural-history": {
+    "article_id": "d43204bd-cd46-4fda-b9bd-f268eccbf725",
+    "slug": "nike-air-jordan-sports-and-cultural-history",
+    "status": "published",
+    "current_version": 2,
+    "published_version": 2,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC session 2026-12-26",
+    "quality_checked_at": "2026-12-25T23:53:40.137559Z",
+    "published_at": "2026-12-26T00:13:19.489Z",
+    "source_hash": "sha256:a503aa6f1016bfa2bfcdd6501ec109a72486ed12c6327bb57cd20f15dc6d57bc",
+    "current_source_hash": "sha256:a503aa6f1016bfa2bfcdd6501ec109a72486ed12c6327bb57cd20f15dc6d57bc",
+    "updated_at": "2026-12-26T00:13:19.489Z"
   }
 }
