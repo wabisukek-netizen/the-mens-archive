@@ -739,5 +739,18 @@
     "source_hash": "sha256:221f9edf72c7f7ce88eba4da13496868ad2238e344714469da0149d1ade1c532",
     "current_source_hash": "sha256:221f9edf72c7f7ce88eba4da13496868ad2238e344714469da0149d1ade1c532",
     "updated_at": "2026-12-29T00:50:06.648Z"
+  },
+  "hiroshi-fujiwara-the-art-of-cultural-editing": {
+    "article_id": "144f515f-cb55-4c85-b1ed-cc13beb5b72c",
+    "slug": "hiroshi-fujiwara-the-art-of-cultural-editing",
+    "status": "published",
+    "current_version": 3,
+    "published_version": 3,
+    "quality_checked_by": "Muse Spark 1.3 semantic QC 2026-12-30 (7 viewpoints, all pass)",
+    "quality_checked_at": "2026-12-29T23:53:01.000Z",
+    "published_at": "2026-12-30T00:20:38.105Z",
+    "source_hash": "sha256:7afed81cd365c2d38acb29ddc8f8e2152542839e27115bdc5cfa2e870ef54d00",
+    "current_source_hash": "sha256:7afed81cd365c2d38acb29ddc8f8e2152542839e27115bdc5cfa2e870ef54d00",
+    "updated_at": "2026-12-30T00:20:38.105Z"
   }
 }
