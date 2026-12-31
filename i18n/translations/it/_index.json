@@ -752,5 +752,18 @@
     "source_hash": "sha256:7afed81cd365c2d38acb29ddc8f8e2152542839e27115bdc5cfa2e870ef54d00",
     "current_source_hash": "sha256:7afed81cd365c2d38acb29ddc8f8e2152542839e27115bdc5cfa2e870ef54d00",
     "updated_at": "2026-12-30T00:20:38.105Z"
+  },
+  "hip-hop-history-and-street-fashion-culture": {
+    "article_id": "498ea50a-3920-4b52-b064-819813a93ade",
+    "slug": "hip-hop-history-and-street-fashion-culture",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "claude-code-daily-multilingual (semantic QC 2026-12-31)",
+    "quality_checked_at": "2026-12-31T08:50:00+09:00",
+    "published_at": "2026-12-31T00:08:52.341Z",
+    "source_hash": "sha256:e3ede2d3e3b64c1384d9af8aaef0194e9604dc7dfaa8d757fcad390de789e25b",
+    "current_source_hash": "sha256:e3ede2d3e3b64c1384d9af8aaef0194e9604dc7dfaa8d757fcad390de789e25b",
+    "updated_at": "2026-12-31T00:08:52.341Z"
   }
 }
