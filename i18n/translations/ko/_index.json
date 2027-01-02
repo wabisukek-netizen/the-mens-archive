@@ -765,5 +765,31 @@
     "source_hash": "sha256:e3ede2d3e3b64c1384d9af8aaef0194e9604dc7dfaa8d757fcad390de789e25b",
     "current_source_hash": "sha256:e3ede2d3e3b64c1384d9af8aaef0194e9604dc7dfaa8d757fcad390de789e25b",
     "updated_at": "2026-12-31T00:08:52.341Z"
+  },
+  "run-dmc-adidas-superstar-sneaker-culture-history": {
+    "article_id": "5295e562-2d93-48a9-b67c-126a8509e7d0",
+    "slug": "run-dmc-adidas-superstar-sneaker-culture-history",
+    "status": "published",
+    "current_version": 3,
+    "published_version": 3,
+    "quality_checked_by": "Semantic QC 7 viewpoints 2027-01-02 (Muse session; see automation/qc-records)",
+    "quality_checked_at": "2027-01-02T00:00:01.899702Z",
+    "published_at": "2027-01-02T00:08:14.817Z",
+    "source_hash": "sha256:0a272ec10245fafe327cba1c4a9f3606f03113efae6d3ad6549d10d70eab2cf3",
+    "current_source_hash": "sha256:0a272ec10245fafe327cba1c4a9f3606f03113efae6d3ad6549d10d70eab2cf3",
+    "updated_at": "2027-01-02T00:08:14.817Z"
+  },
+  "corduroy-history-textile-and-cultural-heritage": {
+    "article_id": "0ea78384-e151-48b3-9757-f09316a512c6",
+    "slug": "corduroy-history-textile-and-cultural-heritage",
+    "status": "published",
+    "current_version": 1,
+    "published_version": 1,
+    "quality_checked_by": "Semantic QC 7 viewpoints 2027-01-02 (Muse session; see automation/qc-records)",
+    "quality_checked_at": "2027-01-02T00:00:01.899702Z",
+    "published_at": "2027-01-02T00:08:14.817Z",
+    "source_hash": "sha256:9ac4514cf7967987eaf4b79f4ad4d88347861396c24a672979a592e7c71fe134",
+    "current_source_hash": "sha256:9ac4514cf7967987eaf4b79f4ad4d88347861396c24a672979a592e7c71fe134",
+    "updated_at": "2027-01-02T00:08:14.817Z"
   }
 }
